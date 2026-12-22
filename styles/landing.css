@@ -1,4 +1,4 @@
-/* The opening: a life laid out as weeks, burning from the left. */
+/* The opening: a life laid out as matches, one a year, burning from the left. */
 .hero { display: flex; flex-direction: column; min-height: calc(100svh - 4.6rem); padding-top: clamp(1rem, 4vh, 3rem); }
 .hero-words { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; padding: 0 var(--edge); }
 .hero h1 { font-size: clamp(2.7rem, 6.4vw, 6rem); line-height: 1; letter-spacing: -.015em; min-height: 2em; display: flex; align-items: end; }
@@ -28,10 +28,15 @@
 @keyframes blink { 50% { border-color: transparent; } }
 @keyframes cool { from { color: rgb(var(--hot-rgb)); text-shadow: 0 0 1.2rem rgb(var(--hot-rgb)); } 40% { color: var(--ember); } }
 @keyframes smoulder { to { box-shadow: 0 0 .7rem 0 rgba(var(--hot-rgb), .45); } }
-@media (prefers-reduced-motion: reduce) { .sticks b, .sticks b::before, .sticks b::after { animation: none !important; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sticks b, .sticks b::before, .sticks b::after, .flame::before, .flame img { animation: none !important; transition: none; } }
 .ask output { color: var(--soft); flex: 1 1 22rem; }
-.life { position: relative; flex: 1; min-height: 19rem; }
-.life canvas { position: absolute; inset: -72px 0; width: 100%; height: calc(100% + 144px); cursor: crosshair; }
+.life { position: relative; flex: 1; min-height: 19rem; overflow-x: clip; }
+.life canvas { position: absolute; inset: -90px 0 -40px; width: 100%; height: calc(100% + 130px); }
+.flame { position: absolute; left: 0; top: 0; pointer-events: none; }
+.flame::before { content: ''; position: absolute; aspect-ratio: 1; left: 0; top: -15rem; width: 26rem; translate: -50% 0; background: radial-gradient(closest-side, rgba(var(--hot-rgb), .42), rgba(var(--hot-rgb), .12) 45%, transparent); animation: glow 3.7s ease-in-out infinite alternate; }
+.flame img { position: absolute; bottom: calc(100% - 1.1rem); left: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; transform-origin: 50% 90%; animation: flicker 2.9s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: none; } 22% { transform: scale(.97, 1.05) skewX(-1.2deg); } 41% { transform: scale(1.03, .96) skewX(.8deg); } 63% { transform: scale(.98, 1.08) skewX(1.4deg); } 82% { transform: scale(1.02, .98) skewX(-.6deg); } }
+@keyframes glow { to { opacity: .78; } }
 .life-ages { position: relative; height: 2.4rem; color: var(--soft); font-size: .875rem; }
 .life-ages span { position: absolute; top: .4rem; translate: -50%; }
 .life-ages span:first-child { translate: .5rem; }

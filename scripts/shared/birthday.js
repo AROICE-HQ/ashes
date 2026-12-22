@@ -4,7 +4,7 @@
 // the visitor's own order, move on when a part is finished, and take a whole
 // pasted date.
 
-import { fullYears, parseDate } from './shared/time.js';
+import { fullYears, parseDate, toISO } from './time.js';
 
 const SIZE = { day: 2, month: 2, year: 4 };
 const MAX = { day: 31, month: 12 };
@@ -19,7 +19,26 @@ function localOrder() {
     .formatToParts(new Date()).map((p) => p.type).filter((t) => t in SIZE);
 }
 
-/** Calls back with { date } once it is a real date, { problem } when it can't
+/** The three boxes, for a page that has none yet. Starts from an ISO date. */
+export function birthdayBoxes(id, value = '') {
+  const [year = '', month = '', day = ''] = (value || '').split('-');
+  const group = document.createElement('div');
+  group.className = 'born';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Date of birth');
+  for (const [part, label, letters, start] of [['day', 'Day', 'DD', day], ['month', 'Month', 'MM', month], ['year', 'Year', 'YYYY', year]]) {
+    const holder = document.createElement('div');
+    holder.className = 'part';
+    const input = Object.assign(document.createElement('input'), { id: `${id}-${part}`, placeholder: letters, inputMode: 'numeric', autocomplete: 'off', value: start });
+    input.dataset.part = part;
+    input.setAttribute('aria-label', label);
+    holder.append(input);
+    group.append(holder);
+  }
+  return group;
+}
+
+/** Calls back with { date, iso } once it is a real date, { problem } when it can't
  *  be one, and {} when it is empty. Says nothing while someone is typing. */
 export function birthday(group, changed) {
   const box = Object.fromEntries([...group.querySelectorAll('input')].map((i) => [i.dataset.part, i]));
@@ -80,7 +99,7 @@ export function birthday(group, changed) {
     if (!date) return { problem: 'That date doesn’t exist. Check the day and month.', wrong: ['day', 'month'] };
     if (date > now) return { problem: 'That’s still to come. Check the year.', wrong: ['year'] };
     if (fullYears(date, now) > 120) return { problem: 'That’s over 120 years ago. Check the year.', wrong: ['year'] };
-    return { date };
+    return { date, iso: toISO(date) };
   }
 
   function tell() {
