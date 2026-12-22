@@ -147,7 +147,7 @@ function describe() {
       : `The week of ${when}. You ${pointed < here ? 'were' : 'would be'} ${age}.`;
     return;
   }
-  if (!dob) says.textContent = `Shown here: someone who is ${EXAMPLE}, and lives to ${YEARS}.`;
+  if (!dob) says.textContent = `Type yours. Shown here: someone who is ${EXAMPLE}, and lives to ${YEARS}.`;
   else if (fullYears(dob, now) >= YEARS) says.textContent = `You are past the ${YEARS} years drawn here. Ashes works out a later estimate for you.`;
   else says.textContent = `${number(weekOf(dob, now).index)} weeks lived. This counts to ${YEARS}. Ashes can work out yours.`;
 }

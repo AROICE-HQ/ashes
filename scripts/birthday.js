@@ -1,6 +1,8 @@
-// A birthday is typed, not hunted for in a calendar that opens on today.
-// Three boxes that behave like one: they follow the visitor's own order,
-// move on when a part is finished, and take a whole pasted date.
+// Eight sticks, one for each number of a birthday. The next one to fill is
+// lit. Type a number and its stick burns down, and the number stands there
+// instead. Underneath are three ordinary text boxes that behave like one: they
+// follow the visitor's own order, move on when a part is finished, and take a
+// whole pasted date.
 
 import { fullYears, parseDate } from './shared/time.js';
 
@@ -16,9 +18,31 @@ export function birthday(group, changed) {
   const box = Object.fromEntries([...group.querySelectorAll('input')].map((i) => [i.dataset.part, i]));
   let order = ['day', 'month', 'year'];
   try { const mine = localOrder(); if (mine.length === 3) order = mine; } catch { /* keep day first */ }
-  const slashes = [...group.querySelectorAll('i')];
-  group.append(box[order[0]], slashes[0], box[order[1]], slashes[1], box[order[2]]);
   const boxes = order.map((part) => box[part]);
+  group.append(...boxes.map((input) => input.parentElement));
+
+  const sticks = new Map(boxes.map((input) => {
+    const row = document.createElement('span');
+    row.className = 'sticks';
+    row.setAttribute('aria-hidden', 'true');
+    row.append(...Array.from({ length: SIZE[input.dataset.part] }, () => document.createElement('b')));
+    input.before(row);
+    return [input, [...row.children]];
+  }));
+  group.classList.add('drawn');
+
+  function draw() {
+    const here = document.activeElement;
+    const empty = boxes.every((i) => !i.value);
+    for (const [input, row] of sticks) {
+      row.forEach((stick, i) => {
+        const digit = input.value[i] || '';
+        if (stick.textContent !== digit) stick.textContent = digit;
+        stick.classList.toggle('burnt', Boolean(digit));
+        stick.classList.toggle('lit', i === input.value.length && (input === here || (empty && input === boxes[0] && !sticks.has(here))));
+      });
+    }
+  }
 
   const next = (input, by) => boxes[boxes.indexOf(input) + by];
   const go = (input) => { if (input) { input.focus(); input.select(); } };
@@ -51,12 +75,17 @@ export function birthday(group, changed) {
     const r = result();
     for (const [part, input] of Object.entries(box)) input.setAttribute('aria-invalid', String(Boolean(r?.wrong?.includes(part))));
     group.classList.toggle('wrong', Boolean(r?.problem));
+    draw();
     if (r) changed(r);
     return r;
   }
 
   for (const input of boxes) {
-    input.addEventListener('focus', () => input.select());
+    input.addEventListener('focus', () => { input.select(); draw(); });
+    input.addEventListener('blur', () => {
+      if (input.dataset.part !== 'year' && input.value.length === 1 && +input.value) { input.value = `0${input.value}`; tell(); } // the 4th is 04
+      draw();
+    });
     input.addEventListener('click', () => input.select());
     input.addEventListener('input', (e) => {
       input.value = input.value.replace(/\D/g, '').slice(0, SIZE[input.dataset.part]);
@@ -89,5 +118,5 @@ export function birthday(group, changed) {
     go(boxes.find((i) => !i.value) || boxes[0]);
   });
   // The browser may have kept what was typed before a reload.
-  if (boxes.some((i) => i.value)) tell();
+  if (boxes.some((i) => i.value)) tell(); else draw();
 }

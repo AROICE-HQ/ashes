@@ -7,18 +7,24 @@
 .ask { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: clamp(1.5rem, 4.5vh, 3rem) var(--edge) 1.25rem; min-height: 5.5rem; position: relative; z-index: 1; pointer-events: none; }
 .ask > * { pointer-events: auto; }
 .ask > span { font: 400 1.5rem/1.2 var(--serif); }
-.born { display: flex; align-items: center; background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: .2rem .35rem; font-size: 1.25rem; cursor: text; transition: border-color .2s; }
-.born:hover { border-color: var(--soft); }
-.born:focus-within { border-color: var(--ember); }
-.born.wrong, .born.wrong:focus-within { border-color: var(--bad); }
-.born.wrong ~ output { color: var(--bad); }
-.born input { width: calc(2ch + 1rem); height: 2.75rem; padding: 0; border: 0; border-radius: 7px; background: none; text-align: center; caret-color: var(--ember); }
-.born #born-year { width: calc(4ch + 1rem); }
-.born input:focus { outline: none; background: rgba(var(--ember-rgb), .16); }
-.born input::placeholder { color: var(--soft); opacity: 1; }
-.born input[aria-invalid='true'] { color: var(--bad); }
-.born input::selection { background: none; color: inherit; }
-.born i { font-style: normal; color: var(--soft); margin: 0 .15rem; }
+.born { display: flex; gap: 1.35rem; padding-bottom: 1.5rem; cursor: text; }
+.part { position: relative; }
+.part label { position: absolute; top: 100%; left: .1rem; font-size: .875rem; line-height: 1.5rem; color: var(--soft); }
+.part input { width: 5rem; }
+.sticks { display: flex; }
+.sticks b { position: relative; width: 1.5rem; height: 2.9rem; font: 400 2.2rem/2.45rem var(--mono); text-align: center; }
+.sticks b::before { content: ''; position: absolute; left: calc(50% - .15rem); bottom: 0; width: .3rem; height: 2.4rem; background: rgb(var(--whole-rgb)); transform-origin: bottom; transition: scale .55s var(--ease), background-color .55s; forced-color-adjust: none; }
+.sticks b:nth-child(even)::before { height: 2.25rem; }
+.sticks .burnt { animation: cool 1.4s ease-out; }
+.sticks .burnt::before { scale: 1.4 .08; background: rgb(var(--ash-rgb)); }
+.sticks .lit::before { background: rgb(var(--ember-rgb)); box-shadow: 0 -.2rem 1.4rem .15rem rgba(var(--hot-rgb), .7); animation: smoulder 2.6s ease-in-out infinite alternate; }
+.born:hover .sticks b:not(.lit, .burnt)::before { background: var(--text); }
+.drawn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; border: 0; cursor: text; }
+.part:focus-within :is(.burnt, label) { color: var(--ember); }
+.part:has([aria-invalid='true']) :is(.burnt, label), .born.wrong ~ output { color: var(--bad); }
+@keyframes cool { from { color: rgb(var(--hot-rgb)); text-shadow: 0 0 1.2rem rgb(var(--hot-rgb)); } 40% { color: var(--ember); } }
+@keyframes smoulder { to { box-shadow: 0 -.1rem .8rem 0 rgba(var(--hot-rgb), .45); } }
+@media (prefers-reduced-motion: reduce) { .sticks b, .sticks b::before { animation: none !important; transition: none; } }
 .ask output { color: var(--soft); flex: 1 1 22rem; }
 .life { position: relative; flex: 1; min-height: 19rem; }
 .life canvas { position: absolute; inset: -72px 0; width: 100%; height: calc(100% + 144px); cursor: crosshair; }
