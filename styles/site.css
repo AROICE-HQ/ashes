@@ -102,6 +102,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 blockquote { margin: 2.5rem 0; font: 400 1.6rem/1.35 var(--serif); }
 blockquote cite { display: block; margin-top: .6rem; font: 400 .9375rem/1.5 var(--mono); color: var(--soft); }
 
+/* Writing. */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .6rem; list-style: none; margin: 0 0 2rem; padding: 0; font-size: .875rem; color: var(--soft); }
+.crumbs li + li::before { content: '/'; margin-right: .6rem; color: var(--soft); }
+.page > article > header { margin-bottom: 2.5rem; }
+.page .byline { color: var(--soft); margin: 1.1rem 0 1.75rem; }
+.page .summary { font: 400 1.4rem/1.5 var(--serif); margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--ember); }
+.table { overflow-x: auto; margin: 0 0 1.5rem; }
+.table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.table th, .table td { text-align: left; vertical-align: bottom; padding: .6rem 1.25rem .6rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.table thead th { color: var(--soft); font-size: .875rem; line-height: 1.4; }
+.table td { white-space: nowrap; }
+.page .articles { list-style: none; padding: 0; }
+.articles li { padding: 1.75rem 0; margin: 0; border-top: 1px solid var(--rule); }
+.articles h2 { margin: 0 0 .5rem; }
+.articles h2 a { color: var(--text); text-decoration: none; }
+.articles h2 a:hover { color: var(--ember); }
+.articles p { margin: 0 0 .5rem; }
+.articles time { color: var(--soft); font-size: .875rem; }
+
 details { border-top: 1px solid var(--rule); }
 details:last-of-type { border-bottom: 1px solid var(--rule); }
 summary { cursor: pointer; padding: 1rem 2rem 1rem 0; font-weight: 500; list-style: none; position: relative; }
@@ -119,6 +138,7 @@ details > :not(summary) { padding-right: 2rem; }
 .form { display: grid; gap: 1.4rem; }
 .form label { display: grid; gap: .45rem; }
 .form input, .form select, .form textarea { width: 100%; background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: .8rem .95rem; }
+.form select { appearance: none; padding-right: 2.8rem; background: var(--raised) url('/assets/chevron.svg') right 1rem center / 1rem no-repeat; }
 .form :is(input, select, textarea):hover { border-color: var(--soft); }
 .form textarea { min-height: 10rem; resize: vertical; }
 .form [role='status'] { margin: 0; min-height: 1.7em; }

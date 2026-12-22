@@ -6,18 +6,22 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <title>How Ashes estimates your time</title>
-  <meta name="description" content="The steps, the figures and the published studies behind the Ashes estimate.">
+  <title>How Ashes estimates life expectancy: method and sources</title>
+  <meta name="description" content="How Ashes turns World Bank life expectancy for 217 countries, your age and your habits into an estimate, with the published study behind each figure.">
   <link rel="canonical" href="https://ashes.aroice.in/estimate/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashes.aroice.in/estimate/">
   <meta property="og:site_name" content="Ashes">
-  <meta property="og:title" content="How Ashes estimates your time">
-  <meta property="og:description" content="The steps, the figures and the published studies behind the Ashes estimate.">
+  <meta property="og:title" content="How Ashes estimates life expectancy: method and sources">
+  <meta property="og:description" content="How Ashes turns World Bank life expectancy for 217 countries, your age and your habits into an estimate, with the published study behind each figure.">
   <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-matches.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A row of eighty matches, one for each year of a life. The first thirty or so have burnt to ash, one is alight, and the rest are whole.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#111111">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/logo/icon-96x96.png">
   <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +32,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
-    <a class="brand" href="/"><img src="/assets/flame-still.png" alt="" width="30" height="30">Ashes</a>
+    <a class="brand" href="/"><img src="/assets/flame-mark.webp" alt="" width="30" height="30">Ashes</a>
     <nav aria-label="Main">
       <a href="/updates.html">What’s new</a>
       <a href="/faq/">Questions</a>
@@ -39,16 +43,20 @@
   <main id="main" class="page">
     <header>
       <h1>How the estimate works</h1>
-      <p>What the number means, and where it comes from.</p>
+      <p>Ashes estimates life expectancy from World Bank figures for 217 countries, your sex, the age you have already reached and your habits.</p>
+      <p>Written by <a href="https://aryantechie.com">Aryan Techie</a>. Last checked against the studies on <time datetime="2026-12-22">22 December 2026</time>.</p>
     </header>
 <h2>The steps</h2>
     <ul>
-      <li>It begins with life expectancy at birth for your country and sex, from the World Bank’s 2024 figures.</li>
+      <li>It begins with life expectancy at birth for your country and sex, from the World Bank’s 2024 figures for <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.MA.IN">men</a> and <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.FE.IN">women</a>.</li>
       <li>It turns that into a curve. An adult’s yearly risk of dying roughly doubles every seven years.</li>
       <li>Each answer raises or lowers that risk. Good habits tend to come together, so the combined effect is reduced by a quarter.</li>
       <li>It allows for the age you have already reached. At 78 you have outlived much of the average, so your estimate is later than the birth figure.</li>
-      <li>The clock runs to the age half of similar people reach. The range beside it holds the middle half.</li>
+      <li>The clock runs to the average of what is left. The range beside it holds the middle half of similar people.</li>
     </ul>
+    <h2>A fault in version 3.0</h2>
+    <p>We found this on 23 December 2026. Version 3.0 works out later ages from life expectancy at birth, and for adults in many countries that comes out too low. At 65 it is usually short by about two years, and by more where many people die young. Version 3.1 will start from published figures for your own age, and will offer you the new estimate before changing anything.</p>
+    <p>Until then you can type any number of years you like, in Customise.</p>
     <h2>What each answer rests on</h2>
     <p>The numbers are how many times the usual risk of dying in a year. Above 1 is worse and below 1 is better. We use rounded figures and set them beside published ones.</p>
     <h3>Smoking</h3>
@@ -85,6 +93,7 @@
     <nav aria-label="Ashes"><ul>
       <li><a href="/about/">About</a></li>
       <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/writing/">Writing</a></li>
       <li><a href="/updates.html">What’s new</a></li>
       <li><a href="/roadmap/">Roadmap</a></li>
       <li><a href="/faq/">Questions</a></li>

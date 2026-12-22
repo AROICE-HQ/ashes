@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /farewell/
-Disallow: /tests/
-Disallow: /tools/
 
 Sitemap: https://ashes.aroice.in/sitemap.xml

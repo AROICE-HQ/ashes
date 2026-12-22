@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Writing from Ashes</title>
+  <id>https://ashes.aroice.in/writing/</id>
+  <link href="https://ashes.aroice.in/writing/"/>
+  <link rel="self" href="https://ashes.aroice.in/feed.xml"/>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <author><name>Aryan Techie</name></author>
+  <entry><title>Do you really get 4,000 weeks?</title><id>https://ashes.aroice.in/writing/how-many-weeks-in-a-life/</id><link href="https://ashes.aroice.in/writing/how-many-weeks-in-a-life/"/><published>2026-12-23T00:00:00Z</published><updated>2026-12-23T00:00:00Z</updated><summary>An average life is about 3,830 weeks, not 4,000. How the number changes by country, how to work out your own, and why the average isn’t a limit.</summary></entry>
+</feed>

@@ -6,11 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <title>Ashes: a new tab that counts the time you have left</title>
-  <meta name="description" content="Ashes turns every new tab into a quiet count of your remaining time. Your life in weeks and a private journal sit underneath. Free, no account, nothing leaves your browser.">
+  <title>Ashes: a memento mori new tab for Chrome, Edge and Firefox</title>
+  <meta name="description" content="Ashes is a free browser extension that turns each new tab into a count of the time you have left, with your life in weeks and a private journal underneath. No account.">
   <link rel="canonical" href="https://ashes.aroice.in/">
   <meta name="theme-color" content="#111111">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/logo/icon-96x96.png">
   <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
   <link rel="manifest" href="/manifest.json">
 
@@ -38,21 +39,44 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Ashes",
-      "url": "https://ashes.aroice.in/",
-      "description": "A new tab that counts the time you have left, with your life in weeks and a private journal underneath.",
-      "applicationCategory": "BrowserApplication",
-      "operatingSystem": "Chrome, Edge, Brave, Opera, Vivaldi, Firefox",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@type": "Person", "name": "Aryan Techie", "url": "https://aryantechie.com" }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://ashes.aroice.in/#website",
+          "name": "Ashes",
+          "alternateName": ["Ashes - New Tab", "ashes.aroice.in"],
+          "url": "https://ashes.aroice.in/",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://aroice.in/#org" }
+        },
+        { "@type": "Organization", "@id": "https://aroice.in/#org", "name": "AROICE", "url": "https://aroice.in/" },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://ashes.aroice.in/#app",
+          "name": "Ashes - New Tab",
+          "alternateName": "Ashes",
+          "url": "https://ashes.aroice.in/",
+          "description": "A free memento mori browser extension that turns each new tab into a count of the time you have left, with your life in weeks and a private journal underneath.",
+          "applicationCategory": "BrowserApplication",
+          "operatingSystem": "Chrome, Edge, Brave, Opera, Vivaldi, Firefox",
+          "image": "https://ashes.aroice.in/assets/logo/icon-512x512.png",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@type": "Person", "name": "Aryan Techie", "url": "https://aryantechie.com" },
+          "publisher": { "@id": "https://aroice.in/#org" },
+          "sameAs": [
+            "https://chromewebstore.google.com/detail/ldjabgmogbniabagofffdgkohdeemiim",
+            "https://addons.mozilla.org/firefox/addon/ashes-new-tab",
+            "https://microsoftedge.microsoft.com/addons/detail/ashes-new-tab/jaaaiofhkekngalfikbpidbgolncncao"
+          ]
+        }
+      ]
     }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
-    <a class="brand" href="/"><img src="/assets/flame-still.png" alt="" width="30" height="30">Ashes</a>
+    <a class="brand" href="/"><img src="/assets/flame-mark.webp" alt="" width="30" height="30">Ashes</a>
     <nav aria-label="Main">
       <a href="/updates.html">What’s new</a>
       <a href="/faq/">Questions</a>
@@ -65,7 +89,7 @@
       <div class="hero-words">
         <h1 id="hero-title" aria-live="polite">You get about four thousand weeks.</h1>
         <div>
-          <p>Ashes is a new tab that keeps count. Each time you open one, you see the time you have left, and nothing else until you ask.</p>
+          <p>Ashes is a free memento mori extension. Each time you open a new tab, you see the time you have left, and nothing else until you ask.</p>
           <div class="actions">
             <a class="button" data-install href="https://chromewebstore.google.com/detail/ldjabgmogbniabagofffdgkohdeemiim">Add to Chrome</a>
             <span data-newyear="Free. Our New Year gift to you.">Free, no account</span>
@@ -165,6 +189,7 @@
     <nav aria-label="Ashes"><ul>
       <li><a href="/about/">About</a></li>
       <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/writing/">Writing</a></li>
       <li><a href="/updates.html">What’s new</a></li>
       <li><a href="/roadmap/">Roadmap</a></li>
       <li><a href="/faq/">Questions</a></li>
