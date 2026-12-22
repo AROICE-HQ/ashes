@@ -1,4 +1,4 @@
-// A date of birth to fill in, DD / MM / YYYY, where each blank is a stick
+// A date to fill in, DD / MM / YYYY, where each blank is a stick
 // lying flat. The next one is lit, and typing a number burns it to ash.
 // Underneath are three ordinary text boxes that behave like one: they follow
 // the visitor's own order, move on when a part is finished, and take a whole
@@ -20,18 +20,18 @@ function localOrder() {
 }
 
 /** The three boxes, for a page that has none yet. Starts from an ISO date. */
-export function birthdayBoxes(id, value = '') {
+export function birthdayBoxes(id, value = '', label = 'Date of birth') {
   const [year = '', month = '', day = ''] = (value || '').split('-');
   const group = document.createElement('div');
   group.className = 'born';
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', 'Date of birth');
-  for (const [part, label, letters, start] of [['day', 'Day', 'DD', day], ['month', 'Month', 'MM', month], ['year', 'Year', 'YYYY', year]]) {
+  group.setAttribute('aria-label', label);
+  for (const [part, name, letters, start] of [['day', 'Day', 'DD', day], ['month', 'Month', 'MM', month], ['year', 'Year', 'YYYY', year]]) {
     const holder = document.createElement('div');
     holder.className = 'part';
     const input = Object.assign(document.createElement('input'), { id: `${id}-${part}`, placeholder: letters, inputMode: 'numeric', autocomplete: 'off', value: start });
     input.dataset.part = part;
-    input.setAttribute('aria-label', label);
+    input.setAttribute('aria-label', name);
     holder.append(input);
     group.append(holder);
   }
@@ -39,8 +39,9 @@ export function birthdayBoxes(id, value = '') {
 }
 
 /** Calls back with { date, iso } once it is a real date, { problem } when it can't
- *  be one, and {} when it is empty. Says nothing while someone is typing. */
-export function birthday(group, changed) {
+ *  be one, { unfinished } while someone is typing, and {} when it is empty.
+ *  Takes a birthday unless it is given other limits. */
+export function birthday(group, changed, { earliest, latest, early = 'That’s over 120 years ago. Check the year.', late = 'That’s still to come. Check the year.' } = {}) {
   const box = Object.fromEntries([...group.querySelectorAll('input')].map((i) => [i.dataset.part, i]));
   let order = ['day', 'month', 'year'];
   try { const mine = localOrder(); if (mine.length === 3) order = mine; } catch { /* keep day first */ }
@@ -93,21 +94,21 @@ export function birthday(group, changed) {
       return { problem: `There’s no month ${month}. ${swapped ? `The ${order.find((p) => p !== 'year')} goes first here.` : 'Check the month.'}`, wrong: ['month'] };
     }
     if (day.length === 2 && !real('day')) return { problem: `There’s no day ${day}. Check the day.`, wrong: ['day'] };
-    if (!day || !month || year.length < 4) return null;
+    if (!day || !month || year.length < 4) return { unfinished: true };
     const date = parseDate(`${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`);
     const now = new Date();
     if (!date) return { problem: 'That date doesn’t exist. Check the day and month.', wrong: ['day', 'month'] };
-    if (date > now) return { problem: 'That’s still to come. Check the year.', wrong: ['year'] };
-    if (fullYears(date, now) > 120) return { problem: 'That’s over 120 years ago. Check the year.', wrong: ['year'] };
+    if (date > (latest || now)) return { problem: late, wrong: ['year'] };
+    if (earliest ? date < earliest : fullYears(date, now) > 120) return { problem: early, wrong: ['year'] };
     return { date, iso: toISO(date) };
   }
 
   function tell() {
     const r = result();
-    for (const [part, input] of Object.entries(box)) input.setAttribute('aria-invalid', String(Boolean(r?.wrong?.includes(part))));
-    group.classList.toggle('wrong', Boolean(r?.problem));
+    for (const [part, input] of Object.entries(box)) input.setAttribute('aria-invalid', String(Boolean(r.wrong?.includes(part))));
+    group.classList.toggle('wrong', Boolean(r.problem));
     draw();
-    if (r) changed(r);
+    changed(r);
     return r;
   }
 
@@ -123,7 +124,7 @@ export function birthday(group, changed) {
       const r = tell();
       if (e.inputType?.startsWith('delete') || document.activeElement !== input || !finished(input)) return;
       if (next(input, 1)) go(next(input, 1));
-      else if (r?.date && matchMedia('(pointer: coarse)').matches) input.blur(); // put the phone keyboard away
+      else if (r.date && matchMedia('(pointer: coarse)').matches) input.blur(); // put the phone keyboard away
     });
     input.addEventListener('keydown', (e) => {
       const { selectionStart: from, selectionEnd: to, value } = input;
@@ -150,4 +151,9 @@ export function birthday(group, changed) {
   });
   // The browser may have kept what was typed before a reload.
   if (boxes.some((i) => i.value)) tell(); else draw();
+  return {
+    read: result,
+    focus: () => go(boxes.find((i) => !i.value) || boxes[0]),
+    set: (iso) => { const [year, month, day] = iso.split('-'); box.year.value = year; box.month.value = month; box.day.value = day; tell(); },
+  };
 }

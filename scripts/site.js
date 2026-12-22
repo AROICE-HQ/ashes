@@ -32,11 +32,31 @@ async function browser() {
   return ['Chrome', STORES.chrome];
 }
 const installs = document.querySelectorAll('[data-install]');
-if (installs.length) {
+if (root.classList.contains('handheld')) installs.forEach(sendToComputer);
+else if (installs.length) {
   browser().then(([name, url]) => installs.forEach((a) => {
     a.href = url;
     a.textContent = `Add to ${name}`;
   }));
+}
+
+/** On a phone there is nothing to install, so offer the link instead. */
+function sendToComputer(link) {
+  const url = 'https://ashes.aroice.in/';
+  const button = Object.assign(document.createElement('button'), { type: 'button', className: link.className, textContent: 'Send it to my computer' });
+  const says = Object.assign(document.createElement('p'), { className: 'for-computers', textContent: 'Ashes is for Chrome, Edge, Brave and Firefox on a computer.' });
+  says.setAttribute('role', 'status');
+  button.addEventListener('click', async () => {
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Ashes', url }); return; }
+      await navigator.clipboard.writeText(url);
+      says.textContent = 'Link copied. Send it to yourself and open it on your computer.';
+    } catch (e) {
+      if (e.name !== 'AbortError') says.textContent = 'On your computer, open ashes.aroice.in';
+    }
+  });
+  link.replaceWith(button);
+  (button.closest('.actions') || button).after(says);
 }
 
 // Feedback and farewell forms. Sent to Formspree, and only when someone

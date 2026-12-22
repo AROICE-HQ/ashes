@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion: reduce) { .sticks b, .sticks b::before, .sticks b::after, .flame::before, .flame img { animation: none !important; transition: none; } }
 .ask output { color: var(--soft); flex: 1 1 22rem; }
 .life { position: relative; flex: 1; min-height: 19rem; overflow-x: clip; }
-.life canvas { position: absolute; inset: -90px 0 -40px; width: 100%; height: calc(100% + 130px); }
+.life canvas { touch-action: pan-y; position: absolute; inset: -90px 0 -40px; width: 100%; height: calc(100% + 130px); }
 .flame { position: absolute; left: 0; top: 0; pointer-events: none; }
 .flame::before { content: ''; position: absolute; aspect-ratio: 1; left: 0; top: -15rem; width: 26rem; translate: -50% 0; background: radial-gradient(closest-side, rgba(var(--hot-rgb), .42), rgba(var(--hot-rgb), .12) 45%, transparent); animation: glow 3.7s ease-in-out infinite alternate; }
 .flame img { position: absolute; bottom: calc(100% - 1.1rem); left: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; transform-origin: 50% 90%; animation: flicker 2.9s ease-in-out infinite; }
@@ -86,8 +86,25 @@
 
 @media (max-width: 860px) {
   .hero-words, .ash-cols, .honest { grid-template-columns: minmax(0, 1fr); }
-  .hero { min-height: 0; }
-  .hero h1 { min-height: 0; }
-  .life { flex: none; }
+  /* The question and the matches come before the words, so typing a birthday shows its answer. */
+  .hero { min-height: 0; padding-top: .75rem; }
+  .hero-words { display: contents; }
+  .hero h1 { min-height: 0; padding: 0 var(--edge); }
+  .hero-words > div { order: 1; padding: 1.75rem var(--edge) 0; }
+  .ask { padding-block: 1.25rem .5rem; gap: .5rem 1.25rem; }
+  .ask output { min-height: 3.4em; }
+  .life { flex: none; min-height: 0; }
   .ash dl div { grid-template-columns: 1fr; }
 }
+@media (max-width: 620px) {
+  .depth { padding-top: 4.5rem; }
+  .layers { gap: 3.25rem; margin-top: 3rem; }
+  .shot { width: 100%; }
+  .hero .button, .close .button { width: 100%; text-align: center; }
+  .ash, .honest { padding-block: 4.5rem; }
+  .ash { margin-top: 4.5rem; }
+  .honest { gap: 2rem; }
+  .close-words { padding-top: 4.5rem; }
+}
+.hero-words .for-computers { margin-top: .6rem; }
+.close .for-computers { font-size: 1rem; margin: 1.25rem 0 0; }

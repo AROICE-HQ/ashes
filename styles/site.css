@@ -146,10 +146,22 @@ details > :not(summary) { padding-right: 2rem; }
 .page > h1 + p { margin-top: 1.25rem; }
 .lost { font: 400 clamp(6rem, 24vw, 15rem)/.9 var(--mono); color: var(--ember); letter-spacing: -.06em; margin: 0 0 1.5rem; }
 
+.for-computers { color: var(--soft); font-size: .9375rem; margin: .9rem 0 0; }
+.handheld :is(.chrome-wait, .also) { display: none; }
+
 @media (max-width: 620px) {
-  .site-head nav a { font-size: .9375rem; }
-  .site-foot ul { column-gap: 2rem; }
+  .site-head { padding-block: .6rem; }
+  .site-head nav a { font-size: .9375rem; white-space: nowrap; padding: .6rem 0; }
+  .site-foot { padding-top: 2.5rem; gap: 1.5rem; }
+  .site-foot nav { width: 100%; }
+  .site-foot ul { column-gap: 1.5rem; }
 }
+@media (max-width: 620px), (pointer: coarse) {
+  .brand, .site-head nav a { padding-block: .6rem; }
+  .site-foot li { padding: 0; }
+  .site-foot li a { display: block; padding: .6rem 0; line-height: 1.45; }
+}
+@media (max-width: 400px) { .site-head nav a:first-of-type { display: none; } } /* it's in the footer too */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
