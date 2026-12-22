@@ -1,193 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Security Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self';">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Primary Meta Tags -->
-  <title>Ashes - Memento Mori New Tab | Live Intentionally</title>  
-  <meta name="title" content="Ashes - Memento Mori New Tab | Live Intentionally">  <meta name="description" content="Ashes: A memento mori new tab extension that transforms each browser tab into a reminder of life's brevity, helping you live with intention.">
-  <meta name="keywords" content="memento mori, new tab extension, life reminder, productivity, mindfulness, stoicism, Aryan Techie, AROICE, browser extension, Chrome extension, intentional living, death reminder, stoic philosophy">
-  <meta name="author" content="Aryan Techie (AROICE)">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="language" content="English">
-  <meta name="geo.region" content="IN">
-  <meta name="generator" content="VS Code">
-  <meta name="rating" content="General">
-  <meta name="revisit-after" content="7 days">
-  <meta name="copyright" content="© 2025 AROICE">
-  
-  <!-- Additional resource links -->
-  <link rel="author" href="humans.txt" type="text/plain">
-  <link rel="me" href="https://x.com/aryantechie">
-  <link rel="me" href="https://github.com/Aryan-Techie">
-  <link rel="search" type="application/opensearchdescription+xml" title="Ashes" href="opensearch.xml">
-  <link rel="pgpkey" type="application/pgp-keys" href="key.gpg">
-  
-  <!-- Open Graph / Facebook -->  
-  <meta property="og:type" content="website">  
+  <title>Ashes: a new tab that counts the time you have left</title>
+  <meta name="description" content="Ashes turns every new tab into a quiet count of your remaining time. Your life in weeks and a private journal sit underneath. Free, no account, nothing leaves your browser.">
+  <link rel="canonical" href="https://ashes.aroice.in/">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashes.aroice.in/">
-  <meta property="og:title" content="Ashes - Memento Mori New Tab | Live Intentionally">
-  <meta property="og:description" content="Transform each new browser tab into a reminder of life's brevity. Live more intentionally with this memento mori extension by AROICE.">
-  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
-  <meta property="og:image:alt" content="Ashes New Tab Extension Banner">
+  <meta property="og:site_name" content="Ashes">
+  <meta property="og:title" content="You get about four thousand weeks.">
+  <meta property="og:description" content="Ashes is a new tab that keeps count. Free, no account, nothing leaves your browser.">
+  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-ashes-3.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Ashes by AROICE">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="en_GB">
-  <meta property="og:updated_time" content="2025-05-29T12:00:00+00:00">
-    <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://ashes.aroice.in/">
-  <meta property="twitter:title" content="Ashes - Memento Mori New Tab | Live Intentionally">
-  <meta property="twitter:description" content="Transform each new browser tab into a reminder of life's brevity. Live more intentionally with this memento mori extension by AROICE.">
-  <meta property="twitter:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
-  <meta property="twitter:creator" content="@aryantechie">
-  <meta property="twitter:site" content="@aryantechie">
-  <meta property="twitter:image:alt" content="Ashes New Tab Extension Banner">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/logo/icon-32x32.png">
-  <link rel="apple-touch-icon" href="assets/logo/icon-192x192.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/icon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/icon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/icon-48x48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="assets/logo/icon-96x96.png">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/logo/icon-128x128.png">
-  <link rel="icon" type="image/png" sizes="256x256" href="assets/logo/icon-256x256.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo/icon-512x512.png">
-  <link rel="manifest" href="manifest.json">
-  
-  <!-- Mobile Web App -->
-  <meta name="application-name" content="Ashes">
-  <meta name="apple-mobile-web-app-title" content="Ashes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#111111">
-  
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://ashes.aroice.in/">
-  
-  <!-- Fonts and Styles -->
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="styles/main.css">
-  
-  <!-- Structured Data for Person -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Aryan Jangra",
-      "alternateName": "AROICE",
-      "url": "https://aroice.in",
-      "image": "https://aroice.in/images/logo.webp",
-      "sameAs": [
-        "https://youtube.com/@aroice",
-        "https://linktr.ee/aryantechie",
-        "https://blogs.aroice.in",
-        "https://github.com/Aryan-Techie",
-        "https://www.linkedin.com/in/aryantechie",
-        "https://x.com/aryantechie"
-      ],
-      "jobTitle": "Computer Science Student",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "IIT Patna"
-      },
-      "description": "Computer Science student at IIT Patna, self-improvement content creator, and developer. Founder of Aroice, exploring the intersection of technology and content creation."
-    }
-  </script>
-  
-  <!-- Structured Data for Website -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "url": "https://ashes.aroice.in",
-      "name": "Ashes by AROICE",
-      "description": "A memento mori new tab extension that transforms each browser tab into a reminder to live with intention.",
-      "author": {
-        "@type": "Person",
-        "name": "Aryan Jangra",
-        "url": "https://aroice.in"
-      }
-    }
-  </script>
-  
-  <!-- Structured Data for SoftwareApplication -->
+  <meta property="og:image:alt" content="A field of four thousand small sticks, one per week of a life. The first third has burnt to ash.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@aryantechie">
+
+  <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/theme.js"></script>
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/landing.css">
+  <script type="module" src="/scripts/site.js"></script>
+  <script type="module" src="/scripts/hero.js"></script>
+
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Ashes - Memento Mori New Tab",
-      "operatingSystem": "Chrome, Firefox, Edge",
-      "applicationCategory": "BrowserExtension",
-      "offers": {
-        "@type": "Offer",
-        "price": "0.00",
-        "priceCurrency": "USD"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "ratingCount": "10",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "description": "A browser extension that transforms each new tab into a reminder of life's brevity, helping you live with intention."
+      "name": "Ashes",
+      "url": "https://ashes.aroice.in/",
+      "description": "A new tab that counts the time you have left, with your life in weeks and a private journal underneath.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Edge, Brave, Opera, Vivaldi, Firefox",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Aryan Techie", "url": "https://aryantechie.com" }
     }
   </script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">
-        <img src="assets/logo/icon-128x128.png" alt="Ashes Logo">
-        <span class="logo-text">Ashes</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/assets/flame-still.png" alt="" width="30" height="30">Ashes</a>
+    <nav aria-label="Main">
+      <a href="/updates.html">What’s new</a>
+      <a href="/faq/">Questions</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-words">
+        <h1 id="hero-title" aria-live="polite">You get about four thousand weeks.</h1>
+        <div>
+          <p>Ashes is a new tab that keeps count. Each time you open one, you see the time you have left, and nothing else until you ask.</p>
+          <div class="actions">
+            <a class="button" data-install href="https://chromewebstore.google.com/detail/ldjabgmogbniabagofffdgkohdeemiim">Add to Chrome</a>
+            <span data-newyear="Free. Our New Year gift to you.">Free, no account</span>
+          </div>
+        </div>
       </div>
-      <div class="theme-circle" id="theme-toggle">
-        <i id="theme-icon" class="fas fa-sun"></i>
+      <div class="ask">
+        <label for="born">When were you born?</label>
+        <input id="born" type="date" autocomplete="off">
+        <output id="life-says" for="born"></output>
       </div>
-    </header>
-    
-    <div class="hero">
-      <img src="assets/flame.png" alt="Ashes Logo" class="hero-logo">
-      <h1>Ashes</h1>
-      <p class="tagline">Transform each new tab into a reminder of life's brevity.<br>A memento mori that helps you live with intention.</p>
-        <p class="quote">"You could leave life right now. Let that determine what you do and say and think."<br>— Marcus Aurelius</p>
-      
-      <a href="https://chromewebstore.google.com/detail/Ashes%20-%20New%20Tab/ldjabgmogbniabagofffdgkohdeemiim" id="browser-cta" class="cta-button" target="_blank" rel="noopener">
-        <i id="browser-icon" class="fab fa-chrome"></i> <span id="browser-text">Add to Chrome</span>
-      </a>
+      <div class="life"><canvas role="img" aria-label="One stick for each week of an eighty-year life. The weeks already lived have burnt to ash."></canvas></div>
+      <div class="life-ages" aria-hidden="true"></div>
+    </section>
+
+    <section class="depth" aria-labelledby="depth-title">
+      <h2 id="depth-title">It’s a clock. It goes deeper only if you do.</h2>
+      <p>You can use Ashes for years and never see more than one line of numbers. The rest is there on the day you want it.</p>
+      <div class="layers">
+        <article class="layer on">
+          <h3>Open a tab, see the time</h3>
+          <p>One question to set it up. After that there is no feed, no greeting and nothing to manage.</p>
+          <img class="shot" src="/assets/previews/clock.webp" width="1800" height="1125" alt="A dark new tab with a small flame and the words 51 years, 249 days, 3 hours, 47 minutes left." loading="lazy">
+        </article>
+        <article class="layer">
+          <h3>Name one thing that matters</h3>
+          <p>Move to the ember at the foot of the tab. Write what today is for, and it waits under the clock until the day is over.</p>
+          <img class="shot" src="/assets/previews/today.webp" width="1800" height="1125" alt="The same tab with an intention under the clock, Finish the letter to Dad, and a menu reading Today, Weeks, Journal, Customise." loading="lazy">
+        </article>
+        <article class="layer">
+          <h3>See all of it at once</h3>
+          <p>Every week you’ve lived and every week you may have, on one screen. Mark the chapters: a school, a city, a person.</p>
+          <img class="shot" src="/assets/previews/weeks.webp" width="1800" height="1125" alt="A grid of a whole life in weeks. Past weeks are flecks of ash, one chapter is lit in amber, and the current week glows." loading="lazy">
+        </article>
+        <article class="layer">
+          <h3>Keep a page for each day</h3>
+          <p>A journal that saves as you type and brings back what you wrote a month or a year ago. The weeks you write in light up on the grid.</p>
+          <img class="shot" src="/assets/previews/journal.webp" width="1800" height="1125" alt="A journal page for one day, with an entry from a month ago resurfaced beside it." loading="lazy">
+        </article>
+        <article class="layer">
+          <h3>Then take it apart</h3>
+          <p>Move the clock, write your own format, pick a scene or use your own picture, count up instead of down. Press <strong>/</strong> for every command.</p>
+          <img class="shot" src="/assets/previews/customise.webp" width="1800" height="1125" alt="The clock moved to the corner over an ember glow, reading 2,688 weeks, beside a panel of settings." loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <section class="ash" aria-labelledby="ash-title">
+      <h2 id="ash-title">Nobody else sees it.</h2>
+      <div class="ash-cols">
+        <div>
+          <p>A birth date, a few honest answers about your health, a diary. That is a lot to trust a browser extension with, so Ashes was built with nowhere to send it.</p>
+          <p>There is no server and no account. The tab works with your connection off, and you can take everything out as one file whenever you like.</p>
+          <p><a href="/privacy/">Read the privacy policy</a>. It’s short.</p>
+        </div>
+        <dl>
+          <div><dt>Kept in your browser</dt><dd>Your birth date, answers, journal, chapters and pictures</dd></div>
+          <div><dt>Sent to us</dt><dd>Nothing</dd></div>
+          <div><dt>Requests the tab makes</dt><dd>None. Open your browser’s network panel and look.</dd></div>
+          <div><dt>Permissions it asks for</dt><dd>One: storage, to remember your settings</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="honest" aria-labelledby="honest-title">
+      <img class="shot" src="/assets/previews/refine.webp" width="1800" height="1125" alt="The estimate screen: a few optional questions on the left, and on the right the resulting age, the likely range, and what each answer is worth." loading="lazy">
+      <div>
+        <h2 id="honest-title">A number that can explain itself</h2>
+        <p>Most death clocks take an average and subtract your age. Ask one at 78 and it says you’re out of time.</p>
+        <p>Ashes starts from World Bank figures for 217 countries and allows for the age you’ve already reached. Answer more questions and it shows what each one is worth, and the range most people like you fall in.</p>
+        <p>It describes people like you. It can’t predict you, and it isn’t medical advice. <a href="/estimate/">See the sources</a>.</p>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="close-words">
+        <h2 id="close-title" data-newyear="A new year. A new beginning. On us.">This week is still yours.</h2>
+        <p>All of Ashes is free. No card, no account, no end date.</p>
+        <a class="button" data-install href="https://chromewebstore.google.com/detail/ldjabgmogbniabagofffdgkohdeemiim">Add to Chrome</a>
+        <p class="also">Also for <a href="https://microsoftedge.microsoft.com/addons/detail/ashes-new-tab/jaaaiofhkekngalfikbpidbgolncncao">Edge</a> and <a href="https://addons.mozilla.org/firefox/addon/ashes-new-tab">Firefox</a>. Brave, Opera and Vivaldi use the Chrome version.</p>
+      </div>
+      <img src="/assets/brand/matches.webp" width="1536" height="1024" alt="A row of matches. A few on the left have burnt to ash, one is alight, and the rest are whole." loading="lazy">
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="said">
+      <p>Remember you will die. Then go and do something.</p>
+      <p>Made by <a href="https://aryantechie.com">Aryan Techie</a> at <a href="https://aroice.in">AROICE</a>, &copy; <span data-year>2026</span></p>
     </div>
-    
-    <footer>          
-        <div class="social-links">            
-        <a href="https://github.com/Aryan-Techie" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/aryantechie" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/aryantechie" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@aroice" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="mailto:admin@aroice.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-        <div class="footer-links">
-        <a href="https://aryantechie.com/work/ashes">Case Study</a>
-        <a href="privacy/index.html">Privacy Policy</a>
-        <a href="terms/index.html">Terms of Use</a>
-        <a href="feedback/index.html">Feedback</a>
-        <a href="faq/index.html">FAQ</a>
-      </div>
-        <p class="copyright"></p>
-      <p class="made-with-love">Made with 💛 by <a href="https://aryantechie.com" target="_blank" rel="noopener">Aryan Techie</a><br class="mobile-break"><br class="mobile-break"> &copy; <span id="year"></span> <a href="https://aroice.in" target="_blank" rel="noopener">AROICE</a></p>
-    </footer>  </div>  <script src="scripts/security-headers.js"></script>
-  <script src="scripts/script.js"></script>
-  <script src="scripts/quotes.js"></script>
+    <nav aria-label="Ashes"><ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/updates.html">What’s new</a></li>
+      <li><a href="/roadmap/">Roadmap</a></li>
+      <li><a href="/faq/">Questions</a></li>
+      <li><a href="/estimate/">How the estimate works</a></li>
+      <li><a href="/feedback/">Feedback</a></li>
+      <li><a href="/support/">Support Ashes</a></li>
+      <li><a href="/press/">Press kit</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/security/">Security</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul></nav>
+    <nav aria-label="Elsewhere"><ul>
+      <li><a href="https://github.com/Aryan-Techie">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a></li>
+      <li><a href="https://x.com/aryantechie">X</a></li>
+      <li><a href="https://youtube.com/@aroice">YouTube</a></li>
+      <li><a href="mailto:admin@aroice.in">Email</a></li>
+    </ul></nav>
+  </footer>
 </body>
 </html>

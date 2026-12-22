@@ -1,127 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feedback - Ashes</title>  
-  <meta name="description" content="Share your feedback for Ashes - A memento mori new tab Chrome extension.">
-  
-  <!-- Security Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://formspree.io;">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Send feedback to Ashes</title>
+  <meta name="description" content="Report a bug, suggest something, or say hello.">
+  <link rel="canonical" href="https://ashes.aroice.in/feedback/">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashes.aroice.in/feedback/">
-  <meta property="og:title" content="Feedback - Ashes">
-  <meta property="og:description" content="Share your feedback for Ashes - A memento mori new tab Chrome extension.">
-  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
-  <meta property="og:image:alt" content="Ashes New Tab Extension Banner">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Ashes by AROICE">
-  
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://ashes.aroice.in/feedback/">
-  <meta property="twitter:title" content="Feedback - Ashes">
-  <meta property="twitter:description" content="Share your feedback for Ashes - A memento mori new tab Chrome extension.">
-  <meta property="twitter:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
-  <meta property="twitter:creator" content="@aryantechie">
-  <meta property="twitter:site" content="@aryantechie">
-  <meta property="twitter:image:alt" content="Ashes New Tab Extension Banner">
-  
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
-  <link rel="stylesheet" href="../styles/feedback.css">
-  <link rel="icon" type="image/png" href="../assets/logo/icon-32x32.png">
+  <meta property="og:site_name" content="Ashes">
+  <meta property="og:title" content="Send feedback to Ashes">
+  <meta property="og:description" content="Report a bug, suggest something, or say hello.">
+  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-ashes-3.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/theme.js"></script>
+  <link rel="stylesheet" href="/styles/site.css">
+  <script type="module" src="/scripts/site.js"></script>
 </head>
 <body>
-  <div class="container">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/assets/flame-still.png" alt="" width="30" height="30">Ashes</a>
+    <nav aria-label="Main">
+      <a href="/updates.html">What’s new</a>
+      <a href="/faq/">Questions</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
     <header>
-      <div class="logo">
-        <img src="../assets/logo/icon-128x128.png" alt="Ashes Logo">
-        <span class="logo-text">Ashes</span>
-      </div>
-      <div class="theme-circle" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme">
-        <i id="theme-icon" class="fas fa-sun"></i>
-      </div>
+      <h1>Feedback</h1>
+      <p>It goes to the person who builds Ashes.</p>
     </header>
-    
-    <div class="page-content">
-      <div class="page-header">
-        <h1>Feedback</h1>
-        <p class="subtitle">Your thoughts help make Ashes better.<br>Please share any suggestions, ideas, or issues you've encountered.</p>
-      </div>      <div id="feedback-form-container" class="feedback-form-container">
-        <form id="feedback-form">
-          <div class="feedback-form">
-            <div class="form-group">
-              <label for="feedback-type">Feedback Type</label>
-              <select id="feedback-type">
-                <option value="suggestion">Suggestion</option>
-                <option value="bug">Bug Report</option>
-                <option value="feature">Feature Request</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            
-            <div class="form-group">
-              <label for="feedback-message">Your Message</label>
-              <textarea id="feedback-message" rows="5" placeholder="Tell us what you think..."></textarea>
-            </div>
-            
-            <div class="form-group">
-              <label for="feedback-email">Email (Optional)</label>
-              <input type="email" id="feedback-email" placeholder="For us to follow up if needed">
-            </div>
-          </div>
-          
-          <div class="feedback-actions">
-            <button type="submit" id="send-feedback" class="feedback-btn primary">Send Feedback</button>
-          </div>
-        </form>
-      </div>
-      
-      <div id="confirmation-message" class="confirmation-message">
-        <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
-        <h2>Feedback Sent</h2>
-        <p>Thank you for helping make Ashes better.<br>Your feedback has been received.</p>
-        
-      </div>
-      
-      <div class="return-link">
-        <a href="../index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
-      </div>
+<form class="form" data-send="sent" action="https://formspree.io/f/xyzwrkja" method="post">
+      <input type="hidden" name="_subject" value="Ashes feedback">
+      <label>What is it about?
+        <select name="Type"><option>A suggestion</option><option>Something is broken</option><option>Something else</option></select></label>
+      <label>Your message
+        <textarea name="Message" required></textarea></label>
+      <label>Email, if you’d like a reply
+        <input type="email" name="email" autocomplete="email"></label>
+      <div class="actions"><button class="button" type="submit">Send feedback</button></div>
+      <p role="status"></p>
+    </form>
+    <div id="sent" tabindex="-1" hidden>
+      <h2>Feedback sent</h2>
+      <p>Thank you. If you left an email address, you may hear back.</p>
     </div>
-    
-    <footer>          
-      <div class="social-links">            
-        <a href="https://github.com/Aryan-Techie" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/aryantechie" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/aryantechie" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@aroice" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="mailto:admin@aroice.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-        <div class="footer-links">
-        <a href="../about/index.html">About</a>
-        <a href="../privacy/index.html">Privacy Policy</a>
-        <a href="../terms/index.html">Terms of Use</a>
-        <a href="../feedback/index.html" class="active">Feedback</a>
-        <a href="../faq/index.html">FAQ</a>
-        <a href="../updates.html">What's New</a>
-        <a href="../roadmap/">Roadmap</a>
-        <a href="../support/">Support</a>
-        <a href="../security/">Security</a>
-        <a href="../why-ashes/">Why Ashes</a>
-      </div>
-      <p class="copyright"></p>
-      <p class="made-with-love">Made with 💛 by <a href="https://aryantechie.com" target="_blank" rel="noopener">Aryan Techie</a> &copy; <span id="year"></span> <a href="https://aroice.in" target="_blank" rel="noopener">AROICE</a></p>
-    </footer>
-  </div>
-    <script src="../scripts/script.js"></script>
-  <script src="../scripts/security-headers.js"></script>
+  </main>
+
+  <footer class="site-foot">
+    <div class="said">
+      <p>Remember you will die. Then go and do something.</p>
+      <p>Made by <a href="https://aryantechie.com">Aryan Techie</a> at <a href="https://aroice.in">AROICE</a>, &copy; <span data-year>2026</span></p>
+    </div>
+    <nav aria-label="Ashes"><ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/updates.html">What’s new</a></li>
+      <li><a href="/roadmap/">Roadmap</a></li>
+      <li><a href="/faq/">Questions</a></li>
+      <li><a href="/estimate/">How the estimate works</a></li>
+      <li><a href="/feedback/" aria-current="page">Feedback</a></li>
+      <li><a href="/support/">Support Ashes</a></li>
+      <li><a href="/press/">Press kit</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/security/">Security</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul></nav>
+    <nav aria-label="Elsewhere"><ul>
+      <li><a href="https://github.com/Aryan-Techie">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a></li>
+      <li><a href="https://x.com/aryantechie">X</a></li>
+      <li><a href="https://youtube.com/@aroice">YouTube</a></li>
+      <li><a href="mailto:admin@aroice.in">Email</a></li>
+    </ul></nav>
+  </footer>
 </body>
 </html>

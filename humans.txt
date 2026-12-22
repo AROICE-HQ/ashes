@@ -6,9 +6,9 @@ GitHub: https://github.com/Aryan-Techie
 Location: India
 
 /* SITE */
-Last update: 2025-05-29
+Last update: 2026-12-22
 Language: English
 Doctype: HTML5
-Tools: Visual Studio Code, HTML5, CSS3, JavaScript
-IDE: Visual Studio Code
+Built with: plain HTML, CSS and JavaScript
+Typefaces: IM Fell Double Pica, IBM Plex Mono
 Hosting: GitHub Pages

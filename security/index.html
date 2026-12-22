@@ -2,122 +2,87 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security - Ashes</title>
-  <meta name="description" content="How Ashes actually handles your data, in plain language — what stays local, what doesn't, and how to report a vulnerability.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Security Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self';">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
-
-  <!-- Open Graph / Facebook -->
+  <title>Security at Ashes</title>
+  <meta name="description" content="What the Ashes extension can and cannot do, how to check it yourself, and how to report a problem.">
+  <link rel="canonical" href="https://ashes.aroice.in/security/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashes.aroice.in/security/">
-  <meta property="og:title" content="Security - Ashes">
-  <meta property="og:description" content="How Ashes actually handles your data, in plain language — what stays local, what doesn't, and how to report a vulnerability.">
-  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
-  <meta property="og:image:alt" content="Ashes New Tab Extension Banner">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Ashes by AROICE">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://ashes.aroice.in/security/">
-  <meta property="twitter:title" content="Security - Ashes">
-  <meta property="twitter:description" content="How Ashes actually handles your data, in plain language — what stays local, what doesn't, and how to report a vulnerability.">
-  <meta property="twitter:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
-  <meta property="twitter:creator" content="@aryantechie">
-  <meta property="twitter:site" content="@aryantechie">
-  <meta property="twitter:image:alt" content="Ashes New Tab Extension Banner">
-
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
-  <link rel="stylesheet" href="../styles/security.css">
-  <link rel="icon" type="image/png" href="../assets/logo/icon-32x32.png">
+  <meta property="og:site_name" content="Ashes">
+  <meta property="og:title" content="Security at Ashes">
+  <meta property="og:description" content="What the Ashes extension can and cannot do, how to check it yourself, and how to report a problem.">
+  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-ashes-3.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/theme.js"></script>
+  <link rel="stylesheet" href="/styles/site.css">
+  <script type="module" src="/scripts/site.js"></script>
 </head>
 <body>
-  <div class="container">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/assets/flame-still.png" alt="" width="30" height="30">Ashes</a>
+    <nav aria-label="Main">
+      <a href="/updates.html">What’s new</a>
+      <a href="/faq/">Questions</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
     <header>
-      <div class="logo">
-        <img src="../assets/logo/icon-128x128.png" alt="Ashes Logo">
-        <span class="logo-text">Ashes</span>
-      </div>
-      <div class="theme-circle" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme">
-        <i id="theme-icon" class="fas fa-sun"></i>
-      </div>
+      <h1>Security</h1>
+      <p>What Ashes is able to do, and how you can check.</p>
     </header>
+<h2>What it can reach</h2>
+    <ul>
+      <li>It asks for one permission, storage. It can’t read your history, your tabs or any page you visit.</li>
+      <li>Its content security policy blocks every outside address. Even a bug in Ashes could not send your journal over the network from the new tab.</li>
+      <li>Fonts, icons and data are inside the extension. Nothing is loaded while it runs.</li>
+      <li>What you type is always shown as text and never run as code. Backups are checked field by field before anything is restored.</li>
+      <li>Private windows keep their own separate copy in Chromium browsers.</li>
+    </ul>
+    <h2>Check it yourself</h2>
+    <p>Open a new tab, open your browser’s developer tools and choose Network. Reload. The only entries are files from the extension itself.</p>
+    <h2>What it doesn’t protect against</h2>
+    <p>Your journal is not encrypted. Someone with your unlocked computer, or software running as you, could read it. The same goes for a backup file, so keep it somewhere you trust.</p>
+    <h2>Report a problem</h2>
+    <p>Write to <a href="mailto:admin@aroice.in">admin@aroice.in</a> with what you found and how to repeat it. Please give us a chance to fix it before you publish. There is also a <a href="/.well-known/security.txt">security.txt</a>.</p>
+  </main>
 
-    <div class="page-content">
-      <div class="page-header">
-        <h1>Security &amp; Data</h1>
-        <p class="subtitle">What actually happens with your data, not just what a policy says.</p>
-      </div>
-
-      <section class="security-section security-good">
-        <h2><i class="fas fa-check"></i> What stays on your device</h2>
-        <ul class="security-list">
-          <li>Your birthdate, lifespan estimate, and every preference are saved with <code>chrome.storage.local</code> — a storage box that belongs to your browser, on your machine. We don't run a server that receives it.</li>
-          <li>No analytics, no ad network, no tracking script of any kind, anywhere in the extension.</li>
-          <li>Incognito windows keep a fully separate copy of your settings (Chrome's "split" mode) — nothing you set in a normal window carries into incognito, or back.</li>
-          <li>The extension requests exactly two permissions: <code>storage</code> (to save your settings) and <code>commands</code> (for the optional keyboard shortcut). Nothing that reads your browsing history, open tabs, or network traffic.</li>
-          <li>Every extension page runs under a Content Security Policy that only allows loading resources from itself and two explicitly named font/icon providers — nothing else can load, by design, not just by promise.</li>
-        </ul>
-      </section>
-
-      <section class="security-section">
-        <h2><i class="fas fa-triangle-exclamation"></i> The one exception</h2>
-        <p>If you submit the <a href="../feedback/">Feedback form</a>, what you type is sent to <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> — a third-party form processor — so it can be delivered to us as an email. That's the only place any typed input ever leaves your device, and only when you choose to submit it.</p>
-      </section>
-
-      <section class="security-section">
-        <h2><i class="fas fa-wrench"></i> Still being closed</h2>
-        <p>Every page currently loads the IBM Plex Mono font from Google Fonts and its icons from Cloudflare's CDN. That means those two services see a request each time you open a new tab — no personal data is in that request, but it's still an external call this project's own "fully local" claim should not have to make an exception for. Self-hosting both is on the <a href="../roadmap/">roadmap</a> to close this gap for good.</p>
-      </section>
-
-      <section class="security-section">
-        <h2><i class="fas fa-bug"></i> Found a vulnerability?</h2>
-        <p>Report it responsibly to <a href="mailto:admin@aroice.in">admin@aroice.in</a>. This site also publishes a standard <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a> for automated disclosure tooling.</p>
-      </section>
-
-      <div class="security-footnote">
-        <p>This page explains practice. For the legal policy, see the <a href="../privacy/">Privacy Policy</a>.</p>
-      </div>
-
-      <div class="return-link">
-        <a href="/"><i class="fas fa-arrow-left"></i> Back to Home</a>
-      </div>
+  <footer class="site-foot">
+    <div class="said">
+      <p>Remember you will die. Then go and do something.</p>
+      <p>Made by <a href="https://aryantechie.com">Aryan Techie</a> at <a href="https://aroice.in">AROICE</a>, &copy; <span data-year>2026</span></p>
     </div>
-
-    <footer>
-      <div class="social-links">
-        <a href="https://github.com/Aryan-Techie" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/aryantechie" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/aryantechie" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@aroice" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="mailto:admin@aroice.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-      <div class="footer-links">
-        <a href="../about/">About</a>
-        <a href="../privacy/">Privacy Policy</a>
-        <a href="../terms/">Terms of Use</a>
-        <a href="../security/" class="active">Security</a>
-        <a href="../feedback/">Feedback</a>
-        <a href="../faq/">FAQ</a>
-        <a href="../updates.html">What's New</a>
-        <a href="../roadmap/">Roadmap</a>
-        <a href="../support/">Support</a>
-        <a href="../why-ashes/">Why Ashes</a>
-      </div>
-      <p class="copyright"></p>
-      <p class="made-with-love">Made with 💛 by <a href="https://aryantechie.com" target="_blank" rel="noopener">Aryan Techie</a> &copy; <span id="year"></span> <a href="https://aroice.in" target="_blank" rel="noopener">AROICE</a></p>
-    </footer>
-  </div>
-  <script src="../scripts/script.js"></script>
-  <script src="../scripts/security-headers.js"></script>
+    <nav aria-label="Ashes"><ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/updates.html">What’s new</a></li>
+      <li><a href="/roadmap/">Roadmap</a></li>
+      <li><a href="/faq/">Questions</a></li>
+      <li><a href="/estimate/">How the estimate works</a></li>
+      <li><a href="/feedback/">Feedback</a></li>
+      <li><a href="/support/">Support Ashes</a></li>
+      <li><a href="/press/">Press kit</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/security/" aria-current="page">Security</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul></nav>
+    <nav aria-label="Elsewhere"><ul>
+      <li><a href="https://github.com/Aryan-Techie">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a></li>
+      <li><a href="https://x.com/aryantechie">X</a></li>
+      <li><a href="https://youtube.com/@aroice">YouTube</a></li>
+      <li><a href="mailto:admin@aroice.in">Email</a></li>
+    </ul></nav>
+  </footer>
 </body>
 </html>
