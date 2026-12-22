@@ -1,0 +1,126 @@
+/* Press kit page specific styles */
+
+.press-section {
+  margin-bottom: 2.2rem;
+}
+
+.press-section h2 {
+  margin-bottom: 1rem;
+  color: #ffb347;
+  font-size: 1.4rem;
+  border-bottom: 1px solid rgba(255, 179, 71, 0.3);
+  padding-bottom: 0.6rem;
+}
+
+.press-copy-block {
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.press-copy-block p {
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.press-copy-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.3rem;
+}
+
+.press-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.press-facts > div {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.press-facts dt {
+  flex: 0 0 140px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+}
+
+.press-facts dd {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.press-facts a {
+  color: #ffb347;
+  text-decoration: none;
+}
+
+.press-facts a:hover {
+  text-decoration: underline;
+}
+
+.press-assets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.press-asset {
+  text-align: center;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.press-asset img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+}
+
+.press-asset-wide {
+  grid-column: 1 / -1;
+}
+
+.press-asset a {
+  color: #ffb347;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.press-asset a:hover {
+  text-decoration: underline;
+  color: #ffcc33;
+}
+
+.press-section a {
+  color: #ffb347;
+  text-decoration: none;
+}
+
+.press-section a:hover {
+  text-decoration: underline;
+  color: #ffcc33;
+}
+
+@media (max-width: 700px) {
+  .press-assets {
+    grid-template-columns: 1fr;
+  }
+
+  .press-facts > div {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .press-facts dt {
+    flex: none;
+  }
+}

@@ -1,0 +1,106 @@
+/* Roadmap page specific styles */
+
+.roadmap-section {
+  margin-bottom: 2.2rem;
+}
+
+.roadmap-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  color: #ffb347;
+  border-bottom: 1px solid rgba(255, 179, 71, 0.3);
+  padding-bottom: 0.6rem;
+}
+
+.roadmap-intro {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.roadmap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.roadmap-list.is-shipped li {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.roadmap-list.is-shipped li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  color: #4caf50;
+  font-size: 0.8em;
+}
+
+.roadmap-version {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2rem;
+  padding: 0.05rem 0.6rem;
+  margin-left: 0.4rem;
+}
+
+.roadmap-more {
+  margin-top: 1rem;
+}
+
+.roadmap-more a {
+  color: #ffb347;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.roadmap-more a:hover {
+  text-decoration: underline;
+}
+
+.roadmap-list.is-planned li {
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.roadmap-list.is-planned strong {
+  color: #fff;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.roadmap-list.is-planned p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.roadmap-reflect p,
+.roadmap-cta p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+}
+
+.roadmap-section a {
+  color: #ffb347;
+  text-decoration: none;
+}
+
+.roadmap-section a:hover {
+  text-decoration: underline;
+  color: #ffcc33;
+}

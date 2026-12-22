@@ -1,0 +1,153 @@
+/* Terms of Use page specific styles */
+
+.last-updated {
+  color: #aaa;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.terms-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.terms-section:last-child {
+  border-bottom: none;
+  margin-bottom: 1rem;
+}
+
+.terms-section h2 {
+  margin-bottom: 1rem;
+  color: var(--accent-primary);
+  font-size: 1.5rem;
+}
+
+.terms-list {
+  margin-left: 1.5rem;
+  padding-left: 1rem;
+}
+
+.terms-list li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.contact-link {
+  color: var(--accent-primary);
+  text-decoration: none;
+  border-bottom: 1px dashed;
+  transition: color 0.2s, border-bottom 0.2s;
+}
+
+.contact-link:hover {
+  color: #ffcc33;
+  border-bottom: 1px solid;
+}
+
+.return-link {
+  display: inline-block;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 179, 71, 0.2);
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.return-link a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Light theme overrides */
+.theme-light .terms-section {
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Minimal theme overrides */
+.theme-minimal .terms-section {
+  border-bottom-color: rgba(128, 128, 128, 0.2);
+}
+
+/* Footer active link */
+.footer-links a.active {
+  font-weight: 500;
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  color: #000;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-to-top.visible {
+  opacity: 0.8;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  opacity: 1;
+  background-color: #ffcc33;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Section animations */
+.terms-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.terms-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .terms-section {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .terms-list {
+    margin-left: 1rem;
+    padding-left: 0.5rem;
+  }
+  
+  .back-to-top {
+    width: 36px;
+    height: 36px;
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .return-link {
+    margin-top: 1.5rem;
+  }
+}

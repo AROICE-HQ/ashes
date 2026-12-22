@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashes.aroice.in/sitemap.xml
+
+# Allow all web crawlers access to most content
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Set crawl delay for demanding bots
+User-agent: Yandex
+Crawl-delay: 10
+Allow: /

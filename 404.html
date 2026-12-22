@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self';">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
+  
+  <!-- Primary Meta Tags -->
+  <title>Page Not Found | Ashes - Memento Mori New Tab</title>  
+  <meta name="title" content="Page Not Found | Ashes - Memento Mori New Tab">
+  <meta name="description" content="The page you're looking for has turned to ashes. Return to our memento mori new tab extension.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="author" content="Aryan Techie (AROICE)">
+  <!-- Open Graph / Facebook -->  
+  <meta property="og:type" content="website">  
+  <meta property="og:url" content="https://ashes.aroice.in/404.html">
+  <meta property="og:title" content="Page Not Found | Ashes - Memento Mori New Tab">
+  <meta property="og:description" content="The page you're looking for has turned to ashes. Return to our memento mori new tab extension.">
+  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
+  <meta property="og:image:alt" content="Ashes New Tab Extension Banner">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Ashes by AROICE">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://ashes.aroice.in/404.html">
+  <meta property="twitter:title" content="Page Not Found | Ashes - Memento Mori New Tab">
+  <meta property="twitter:description" content="The page you're looking for has turned to ashes. Return to our memento mori new tab extension.">
+  <meta property="twitter:image" content="https://ashes.aroice.in/assets/social-media/og-banner.png">
+  <meta property="twitter:creator" content="@aryantechie">
+  <meta property="twitter:site" content="@aryantechie">
+  <meta property="twitter:image:alt" content="Ashes New Tab Extension Banner">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo/icon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/logo/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/icon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/icon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/logo/icon-96x96.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logo/icon-128x128.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/logo/icon-256x256.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo/icon-512x512.png">
+  
+  <!-- Fonts and Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="styles/main.css">
+  
+  <style>
+    /* 404 Page Specific Styles */
+    .error-number {
+      font-size: clamp(3.5rem, 18vw, 6rem);
+      font-weight: bold;
+      color: var(--accent-primary);
+      margin-bottom: 0;
+      opacity: 0.8;
+      text-shadow: 0 0 15px var(--accent-secondary);
+      animation: flicker 4s infinite alternate;
+      position: relative;
+    }
+    
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 15px var(--accent-secondary);
+        opacity: 0.8;
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.5;
+      }
+    }
+    
+    .error-title {
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    @keyframes flip {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(180deg); }
+    }
+
+    .quote {
+      font-style: italic;
+      margin: 2rem 0;
+      max-width: 600px;
+      text-align: center;
+      line-height: 1.5;
+    }
+      .action-buttons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    /* Override main.css button styles for 404 page */
+    .cta-button {
+      min-width: 180px;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    
+    .secondary-button {
+      min-width: 180px;
+      background: var(--card-bg);
+      color: var(--accent-primary);
+      border: 2px solid var(--accent-primary);
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .secondary-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .error-number {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <a href="/" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+          <img src="assets/logo/icon-128x128.png" alt="Ashes Logo">
+          <span class="logo-text">Ashes</span>
+        </a>
+      </div>
+      <div class="theme-circle" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme">
+        <i id="theme-icon" class="fas fa-sun"></i>
+      </div>
+    </header>
+    
+    <div class="hero">
+      <div class="ashes-container">
+        <div class="ash-particle"></div>
+        <div class="ash-particle"></div>
+        <div class="ash-particle"></div>
+        <div class="ashes-pile"></div>
+      </div>
+      
+      <h1 class="error-number">404</h1>
+      <h2 class="error-title">Page has turned to ashes</h2>
+      
+      <p class="tagline">The page you're looking for has vanished<br>like all things do with time.</p>
+      
+      <div class="hourglass">
+        <img src="assets/hourglass.png" width="70px">
+      </div>
+      
+      <p class="quote">"Remember that you are dust, and to dust you shall return. <br>Make use of your time while you have it."</p>
+        <div class="action-buttons">
+        <a href="/" class="cta-button">
+          <i class="fas fa-home"></i> Return Home
+        </a>
+        <!-- <a href="https://chromewebstore.google.com/detail/Ashes%20-%20New%20Tab/ldjabgmogbniabagofffdgkohdeemiim" class="secondary-button" target="_blank" rel="noopener">
+          <i class="fas fa-puzzle-piece"></i> Get Extension
+        </a> -->
+      </div>
+    </div>
+    
+    <footer>          
+      <div class="social-links">            
+        <a href="https://github.com/Aryan-Techie" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aryantechie" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://x.com/aryantechie" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@aroice" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:admin@aroice.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      
+      <div class="footer-links">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/updates.html">What's New</a>
+        <a href="/roadmap/">Roadmap</a>
+        <a href="/support/">Support</a>
+        <a href="/security/">Security</a>
+        <a href="/why-ashes/">Why Ashes</a>
+      </div>
+      <p class="made-with-love">Made with 💛 by <a href="https://aryantechie.com" target="_blank" rel="noopener">Aryan Techie</a><br class="mobile-break"> &copy; <span id="year"></span> <a href="https://aroice.in" target="_blank" rel="noopener">AROICE</a></p>
+    </footer>
+  </div>
+  
+  <script>
+    // Update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    
+    if (themeToggle) {
+      // Check saved preference
+      const savedTheme = localStorage.getItem('ashes-theme');
+      
+      // Check system preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      // Set initial theme
+      let isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      updateTheme(isDark);
+      
+      // Toggle theme on click
+      const toggleTheme = () => {
+        isDark = !isDark;
+        updateTheme(isDark);
+        localStorage.setItem('ashes-theme', isDark ? 'dark' : 'light');
+      };
+
+      themeToggle.addEventListener('click', toggleTheme);
+      themeToggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleTheme();
+        }
+      });
+    }
+      
+    function updateTheme(isDark) {
+      if (isDark) {
+        document.body.classList.remove('theme-light');
+        if (themeIcon) themeIcon.className = 'fas fa-sun';
+      } else {
+        document.body.classList.add('theme-light');
+        if (themeIcon) themeIcon.className = 'fas fa-moon';
+      }
+    }  </script>
+  <script src="scripts/security-headers.js"></script>
+</body>
+</html>
