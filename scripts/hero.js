@@ -2,7 +2,8 @@
 // lived are ash, and this week is the ember. A birth date typed here is used
 // to draw this picture and nothing else. It is never stored or sent.
 
-import { addDays, fullYears, parseDate, toISO, weekOf, weekRange } from './shared/time.js';
+import { birthday } from './birthday.js';
+import { fullYears, weekOf, weekRange } from './shared/time.js';
 
 const YEARS = 80;
 const TOTAL = YEARS * 52;
@@ -13,9 +14,9 @@ const box = document.querySelector('.life');
 const canvas = box.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const ages = document.querySelector('.life-ages');
-const input = document.getElementById('born');
 const says = document.getElementById('life-says');
 const title = document.getElementById('hero-title');
+const opening = title.textContent;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 860px)');
 
@@ -27,6 +28,7 @@ let color;
 let front = 0; // how far the fire has reached, in weeks
 let target = EXAMPLE * 52;
 let dob = null;
+let problem = '';
 let pointed = -1;
 let sparks = [];
 let frame = 0;
@@ -135,6 +137,7 @@ function burn() {
 
 function describe() {
   const now = new Date();
+  if (problem) { says.textContent = problem; return; }
   if (pointed >= 0) {
     const age = Math.floor(pointed / 52);
     if (!dob) { says.textContent = `Week ${number(pointed + 1)}, age ${age}.`; return; }
@@ -146,24 +149,27 @@ function describe() {
   }
   if (!dob) says.textContent = `Shown here: someone who is ${EXAMPLE}, and lives to ${YEARS}.`;
   else if (fullYears(dob, now) >= YEARS) says.textContent = `You are past the ${YEARS} years drawn here. Ashes works out a later estimate for you.`;
-  else says.textContent = `${number(weekOf(dob, now).index)} lived. This counts to ${YEARS}; Ashes can work out a figure of your own.`;
+  else says.textContent = `${number(weekOf(dob, now).index)} weeks lived. This counts to ${YEARS}. Ashes can work out yours.`;
 }
 
-function read() {
-  const d = parseDate(input.value);
-  const now = new Date();
-  if (!d || d > now || fullYears(d, now) > 120) return;
-  dob = d;
-  const here = weekOf(dob, now).index;
+function born({ date, problem: wrong = '' }) {
+  problem = wrong;
+  if (problem || (!date && !dob) || (date && +date === +dob)) { describe(); return; }
+  dob = date || null;
+  if (!dob) {
+    target = EXAMPLE * 52;
+    title.textContent = opening;
+    describe();
+    burn();
+    return;
+  }
+  const here = weekOf(dob, new Date()).index;
   target = Math.min(TOTAL - 1, here);
   title.textContent = TOTAL > here ? `You have about ${number(TOTAL - here)} weeks left.` : 'Every week from here is extra.';
   describe();
   burn();
 }
 
-input.max = toISO(new Date());
-input.min = toISO(addDays(new Date(), -120 * 365));
-input.addEventListener('input', read);
 canvas.addEventListener('pointermove', (e) => {
   const y = e.offsetY - ABOVE;
   const i = grid.tall
@@ -183,7 +189,8 @@ new ResizeObserver(() => {
 
 measure();
 describe();
-if (input.value) read(); else burn();
+burn();
+birthday(document.querySelector('.born'), born);
 
 // ---- One tab, going deeper: on wide screens the pictures share a stage ----
 

@@ -6,9 +6,19 @@
 .hero .actions span { color: var(--soft); }
 .ask { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: clamp(1.5rem, 4.5vh, 3rem) var(--edge) 1.25rem; min-height: 5.5rem; position: relative; z-index: 1; pointer-events: none; }
 .ask > * { pointer-events: auto; }
-.ask label { font: 400 1.5rem/1.2 var(--serif); }
-.ask input { background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: .6rem .85rem; }
-.ask input:hover { border-color: var(--soft); }
+.ask > span { font: 400 1.5rem/1.2 var(--serif); }
+.born { display: flex; align-items: center; background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: .2rem .35rem; font-size: 1.25rem; cursor: text; transition: border-color .2s; }
+.born:hover { border-color: var(--soft); }
+.born:focus-within { border-color: var(--ember); }
+.born.wrong, .born.wrong:focus-within { border-color: var(--bad); }
+.born.wrong ~ output { color: var(--bad); }
+.born input { width: calc(2ch + 1rem); height: 2.75rem; padding: 0; border: 0; border-radius: 7px; background: none; text-align: center; caret-color: var(--ember); }
+.born #born-year { width: calc(4ch + 1rem); }
+.born input:focus { outline: none; background: rgba(var(--ember-rgb), .16); }
+.born input::placeholder { color: var(--soft); opacity: 1; }
+.born input[aria-invalid='true'] { color: var(--bad); }
+.born input::selection { background: none; color: inherit; }
+.born i { font-style: normal; color: var(--soft); margin: 0 .15rem; }
 .ask output { color: var(--soft); flex: 1 1 22rem; }
 .life { position: relative; flex: 1; min-height: 19rem; }
 .life canvas { position: absolute; inset: -72px 0; width: 100%; height: calc(100% + 144px); cursor: crosshair; }

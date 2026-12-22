@@ -73,9 +73,15 @@
         </div>
       </div>
       <div class="ask">
-        <label for="born">When were you born?</label>
-        <input id="born" type="date" autocomplete="off">
-        <output id="life-says" for="born"></output>
+        <span id="born-label">When were you born?</span>
+        <div class="born" role="group" aria-labelledby="born-label" aria-describedby="life-says">
+          <input id="born-day" data-part="day" aria-label="Day" placeholder="DD" inputmode="numeric" autocomplete="off">
+          <i aria-hidden="true">/</i>
+          <input id="born-month" data-part="month" aria-label="Month" placeholder="MM" inputmode="numeric" autocomplete="off">
+          <i aria-hidden="true">/</i>
+          <input id="born-year" data-part="year" aria-label="Year" placeholder="YYYY" inputmode="numeric" autocomplete="off">
+        </div>
+        <output id="life-says" for="born-day born-month born-year"></output>
       </div>
       <div class="life"><canvas role="img" aria-label="One stick for each week of an eighty-year life. The weeks already lived have burnt to ash."></canvas></div>
       <div class="life-ages" aria-hidden="true"></div>
