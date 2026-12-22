@@ -133,3 +133,7 @@ details > :not(summary) { padding-right: 2rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Until the Chrome Web Store has version 3. See scripts/theme.js. */
+.chrome-wait:not(.also) { color: var(--soft); font-size: .9375rem; margin: 1rem 0 0; max-width: 46ch; }
+.has-v3 .chrome-wait { display: none; }
