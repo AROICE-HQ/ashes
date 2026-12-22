@@ -75,9 +75,9 @@
       <div class="ask">
         <span id="born-label">When were you born?</span>
         <div class="born" role="group" aria-labelledby="born-label" aria-describedby="life-says">
-          <div class="part"><input id="born-day" data-part="day" inputmode="numeric" autocomplete="off"><label for="born-day">Day</label></div>
-          <div class="part"><input id="born-month" data-part="month" inputmode="numeric" autocomplete="off"><label for="born-month">Month</label></div>
-          <div class="part"><input id="born-year" data-part="year" inputmode="numeric" autocomplete="off"><label for="born-year">Year</label></div>
+          <div class="part"><input id="born-day" data-part="day" aria-label="Day" placeholder="DD" inputmode="numeric" autocomplete="off"></div>
+          <div class="part"><input id="born-month" data-part="month" aria-label="Month" placeholder="MM" inputmode="numeric" autocomplete="off"></div>
+          <div class="part"><input id="born-year" data-part="year" aria-label="Year" placeholder="YYYY" inputmode="numeric" autocomplete="off"></div>
         </div>
         <output id="life-says" for="born-day born-month born-year"></output>
       </div>

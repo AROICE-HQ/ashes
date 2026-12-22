@@ -140,14 +140,14 @@ function describe() {
   if (problem) { says.textContent = problem; return; }
   if (pointed >= 0) {
     const age = Math.floor(pointed / 52);
-    if (!dob) { says.textContent = `Week ${number(pointed + 1)}, age ${age}.`; return; }
+    if (!dob) { says.textContent = `Here they are ${age}. Type your birthday to see your own weeks.`; return; }
     const here = weekOf(dob, now).index;
     const when = weekRange(dob, pointed).start.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
     says.textContent = pointed === here ? 'This week. The one you can still do something with.'
       : `The week of ${when}. You ${pointed < here ? 'were' : 'would be'} ${age}.`;
     return;
   }
-  if (!dob) says.textContent = `Type yours. Shown here: someone who is ${EXAMPLE}, and lives to ${YEARS}.`;
+  if (!dob) says.textContent = `Type your birthday to see your own weeks. This is someone who is ${EXAMPLE}.`;
   else if (fullYears(dob, now) >= YEARS) says.textContent = `You are past the ${YEARS} years drawn here. Ashes works out a later estimate for you.`;
   else says.textContent = `${number(weekOf(dob, now).index)} weeks lived. This counts to ${YEARS}. Ashes can work out yours.`;
 }

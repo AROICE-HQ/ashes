@@ -1,16 +1,23 @@
-// Eight sticks, one for each number of a birthday. The next one to fill is
-// lit. Type a number and its stick burns down, and the number stands there
-// instead. Underneath are three ordinary text boxes that behave like one: they
-// follow the visitor's own order, move on when a part is finished, and take a
-// whole pasted date.
+// A date of birth to fill in, DD / MM / YYYY, where each blank is a stick
+// lying flat. The next one is lit, and typing a number burns it to ash.
+// Underneath are three ordinary text boxes that behave like one: they follow
+// the visitor's own order, move on when a part is finished, and take a whole
+// pasted date.
 
 import { fullYears, parseDate } from './shared/time.js';
 
 const SIZE = { day: 2, month: 2, year: 4 };
 const MAX = { day: 31, month: 12 };
 
-const localOrder = () => new Intl.DateTimeFormat(navigator.language || undefined, { day: 'numeric', month: 'numeric', year: 'numeric' })
-  .formatToParts(new Date()).map((p) => p.type).filter((t) => t in SIZE);
+// Browsers are often set to US English far from America, so the month goes
+// first only when the clock is set there too.
+function localOrder() {
+  const { timeZone = '' } = Intl.DateTimeFormat().resolvedOptions();
+  const american = /^(America\/|US\/|Pacific\/(Honolulu|Guam))/.test(timeZone);
+  const language = navigator.language === 'en-US' && !american ? 'en-GB' : navigator.language;
+  return new Intl.DateTimeFormat(language || undefined, { day: 'numeric', month: 'numeric', year: 'numeric' })
+    .formatToParts(new Date()).map((p) => p.type).filter((t) => t in SIZE);
+}
 
 /** Calls back with { date } once it is a real date, { problem } when it can't
  *  be one, and {} when it is empty. Says nothing while someone is typing. */
@@ -19,13 +26,18 @@ export function birthday(group, changed) {
   let order = ['day', 'month', 'year'];
   try { const mine = localOrder(); if (mine.length === 3) order = mine; } catch { /* keep day first */ }
   const boxes = order.map((part) => box[part]);
-  group.append(...boxes.map((input) => input.parentElement));
+  const slash = () => Object.assign(document.createElement('i'), { textContent: '/', ariaHidden: 'true' });
+  group.append(...boxes.flatMap((input, i) => (i ? [slash(), input.parentElement] : [input.parentElement])));
 
   const sticks = new Map(boxes.map((input) => {
     const row = document.createElement('span');
     row.className = 'sticks';
     row.setAttribute('aria-hidden', 'true');
-    row.append(...Array.from({ length: SIZE[input.dataset.part] }, () => document.createElement('b')));
+    row.append(...[...input.placeholder].map((letter) => {
+      const stick = document.createElement('b');
+      stick.dataset.letter = letter;
+      return stick;
+    }));
     input.before(row);
     return [input, [...row.children]];
   }));
