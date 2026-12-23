@@ -61,18 +61,93 @@ function match(ctx, { scale, long }, image, i, row, from = 0, to = 1) {
   ctx.restore();
 }
 
-/** How far down this year's match has burnt, from its tip. */
-const burntTo = (part) => 0.05 + part * 0.86;
+/** How far down this year's match has burnt, from its tip. The head goes first. */
+const burntTo = (part) => 0.13 + part * 0.78;
+
+/** The wood just under the flame, blackened and then browned. Drawn where the match stands. */
+function scorch(ctx, { scale, long }, i, from) {
+  const wide = THICK * scale;
+  const deep = Math.max(wide * 3.4, long * 0.24);
+  const top = -long + from * long;
+  ctx.save();
+  ctx.globalCompositeOperation = 'source-atop';
+  const strips = 5;
+  for (let n = 0; n < strips; n++) { // it creeps further down some of the grain than the rest
+    const down = deep * (0.55 + hash(i * 5 + n + 11) * 0.6);
+    const burn = ctx.createLinearGradient(0, top, 0, top + down);
+    burn.addColorStop(0, 'rgba(14,8,5,1)');
+    burn.addColorStop(0.3, 'rgba(24,12,6,.94)');
+    burn.addColorStop(0.62, 'rgba(82,40,14,.6)');
+    burn.addColorStop(1, 'rgba(120,64,24,0)');
+    ctx.fillStyle = burn;
+    ctx.fillRect(-wide / 2 + (n * wide) / strips, top - 1, wide / strips + 0.5, down + 1);
+  }
+  ctx.restore();
+}
+
+/** What is left above the flame: black, thinner, and bent over by the heat. It shows through the
+ *  flame, so it has its own small canvas in front of it, inside the element that holds the flame. */
+export function drawChar(canvas, grid, image, color, i, part) {
+  const { long, scale } = grid;
+  const ratio = Math.min(2, devicePixelRatio || 1);
+  const below = Math.ceil(long * 0.1);
+  const w = Math.ceil(long * 1.5);
+  const h = Math.ceil(long + below);
+  if (canvas.width !== w * ratio || canvas.height !== h * ratio) {
+    canvas.width = w * ratio;
+    canvas.height = h * ratio;
+    canvas.style.cssText = `left:${-w / 2}px;top:${below - h}px;width:${w}px;height:${h}px`;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, (w / 2) * ratio, (h - below) * ratio);
+  ctx.clearRect(-w / 2, below - h, w, h);
+
+  const length = long * Math.min(0.46, burntTo(part) * 0.92); // past that, the end has dropped off
+  const head = Math.min(length * 0.7, HEAD * scale * 0.86);
+  const lean = hash(i + 21) > 0.5 ? 1 : -1;
+  const bend = lean * (0.12 + part * 1.75);
+  const sx = kindOf(STRAIGHT) * CELL[0];
+  const steps = Math.max(6, Math.ceil(length));
+  const step = length / steps;
+  let x = 0;
+  let y = 0;
+  for (let n = 0; n < steps; n++) {
+    const up = n / steps;
+    const angle = bend * up ** 1.4 + Math.sin(up * 7 + i) * 0.07 * up;
+    const left = length - n * step; // to the tip
+    const from = left > head ? HEAD + ((left - head) / Math.max(1, length - head)) * 150 : (left / head) * HEAD;
+    const wide = CELL[0] * scale * (left > head ? 0.98 - 0.3 * up : 0.8);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.drawImage(image, sx, CELL[1] + Math.max(4, from - 6), CELL[0], 6, -wide / 2, -step - 0.7, wide, step + 1.4);
+    ctx.restore();
+    x += Math.sin(angle) * step;
+    y -= Math.cos(angle) * step;
+  }
+
+  // Red-hot where it meets the wood, cooling to black towards the tip.
+  ctx.globalCompositeOperation = 'source-atop';
+  const heat = ctx.createLinearGradient(0, 0, 0, -length);
+  heat.addColorStop(0, `rgba(${color.hot},.95)`);
+  heat.addColorStop(0.1, `rgba(${color.hot},.62)`);
+  heat.addColorStop(0.32, `rgba(${color.hot},.2)`);
+  heat.addColorStop(1, `rgba(${color.hot},.1)`);
+  ctx.fillStyle = heat;
+  ctx.fillRect(-w / 2, below - h, w, h);
+  ctx.globalCompositeOperation = 'source-over';
+}
 
 /** `front` is how many years have burnt, with a fraction for this one, or -1
- *  for matches nobody has lit. Returns where the flame stands, if anywhere. */
-export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [] }) {
+ *  for matches nobody has lit. `char` is the canvas in front of the flame.
+ *  Returns where the flame stands, if anywhere. */
+export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [], char }) {
   const { years, w, height, long, x, pad = 0 } = grid;
   const lit = front >= 0;
   const at = lit ? Math.min(years - 1, Math.floor(front)) : -1;
   const part = Math.min(1, front - at);
   const [fx, fy] = foot(grid, Math.max(0, at));
-  const tip = fy - long * (1 - burntTo(part));
+  const tip = fy - (lit ? lift[at] * 12 : 0) - long * (1 - burntTo(part));
   const all = () => ctx.fillRect(-pad, -ABOVE, w + pad * 2, height + ABOVE + BELOW);
   ctx.clearRect(-pad, -ABOVE, w + pad * 2, height + ABOVE + BELOW);
 
@@ -85,7 +160,7 @@ export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [] 
     else if (i < at) {
       if (hash(i + 3) > 0.5) ctx.scale(-1, 1);
       match(ctx, grid, image, i, 1);
-    } else { match(ctx, grid, image, i, 0, burntTo(part)); ctx.save(); ctx.scale(0.86, 1); match(ctx, grid, image, STRAIGHT, 1, 0, burntTo(part)); ctx.restore(); }
+    } else { match(ctx, grid, image, i, 0, burntTo(part)); scorch(ctx, grid, i, burntTo(part)); }
     ctx.restore();
   }
 
@@ -138,6 +213,7 @@ export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [] 
     ctx.fillStyle = `rgba(${s.life > 0.5 ? color.ember : color.hot},${s.life})`;
     ctx.fillRect(s.x, s.y, s.size, s.size);
   }
+  if (char) drawChar(char, grid, image, color, at, part);
   return [fx, tip];
 }
 

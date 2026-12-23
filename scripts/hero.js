@@ -58,7 +58,7 @@ function measure() {
 
 const embers = fire({ years: YEARS, grid: () => grid, still: () => still.matches, paint: ({ front, sparks, lift }) => {
   if (!image.naturalWidth) return;
-  const [fx, tip] = drawMatches(ctx, { grid, image, color, front, lift, sparks });
+  const [fx, tip] = drawMatches(ctx, { grid, image, color, front, lift, sparks, char: flame.lastElementChild });
   if (grid.rows > 1) {
     ctx.fillStyle = color.soft;
     ctx.font = '13px "Plex Mono", monospace';

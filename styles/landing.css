@@ -34,7 +34,9 @@
 .life canvas { touch-action: pan-y; position: absolute; inset: -90px 0 -40px; width: 100%; height: calc(100% + 130px); }
 .flame { position: absolute; left: 0; top: 0; pointer-events: none; }
 .flame::before { content: ''; position: absolute; aspect-ratio: 1; left: 0; top: -15rem; width: 26rem; translate: -50% 0; background: radial-gradient(closest-side, rgba(var(--hot-rgb), .42), rgba(var(--hot-rgb), .12) 45%, transparent); animation: glow 3.7s ease-in-out infinite alternate; }
-.flame img { position: absolute; bottom: calc(100% - 1.1rem); left: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; transform-origin: 50% 90%; animation: flicker 2.9s ease-in-out infinite; }
+/* The charred end is drawn in front of the flame, so it shows inside it. */
+.life .flame canvas { position: absolute; inset: auto; }
+.flame img { position: absolute; bottom: 86%; left: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; transform-origin: 50% 90%; animation: flicker 2.9s ease-in-out infinite; }
 @keyframes flicker { 0%, 100% { transform: none; } 22% { transform: scale(.97, 1.05) skewX(-1.2deg); } 41% { transform: scale(1.03, .96) skewX(.8deg); } 63% { transform: scale(.98, 1.08) skewX(1.4deg); } 82% { transform: scale(1.02, .98) skewX(-.6deg); } }
 @keyframes glow { to { opacity: .78; } }
 .life-ages { position: relative; height: 2.4rem; color: var(--soft); font-size: .875rem; }

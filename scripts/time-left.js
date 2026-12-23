@@ -46,7 +46,7 @@ function measure() {
 
 const embers = fire({ years: life.total, grid: () => grid, still: () => still.matches, paint: ({ front, sparks, lift }) => {
   if (!image.naturalWidth) return;
-  const [fx, tip] = drawMatches(ctx, { grid, image, color, front, lift, sparks });
+  const [fx, tip] = drawMatches(ctx, { grid, image, color, front, lift, sparks, char: flame.lastElementChild });
   flame.style.transform = `translate(${fx}px, ${tip}px)`;
   flame.hidden = false;
 } });
@@ -73,7 +73,7 @@ function answer() {
   canvas.setAttribute('aria-label', `${life.total} matches, one for each year. ${age} have burnt to ash, one is alight and ${whole - 1} are whole.`);
   measure();
   embers.resize(life.total);
-  embers.burn(age + 0.3, { from: Math.min(age, Math.max(0, age - 12)) });
+  embers.burn(age + 0.4, { from: Math.min(age, Math.max(0, age - 12)) });
 }
 
 form.addEventListener('input', answer);
