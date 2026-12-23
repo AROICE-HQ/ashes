@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>Ashes: a memento mori new tab for Chrome, Edge and Firefox</title>
@@ -33,8 +33,10 @@
   <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="/styles/site.css">
   <link rel="stylesheet" href="/styles/landing.css">
+  <link rel="stylesheet" href="/styles/film.css">
   <script type="module" src="/scripts/site.js"></script>
   <script type="module" src="/scripts/hero.js"></script>
+  <script type="module" src="/scripts/film.js"></script>
 
   <script type="application/ld+json">
     {
@@ -108,6 +110,14 @@
       </div>
       <div class="life"><canvas role="img" aria-label="Eighty matches, one for each year of a life. The years already lived have burnt to ash, and this year’s match is alight."></canvas><div class="flame" aria-hidden="true" hidden><img src="/assets/brand/flame.webp" width="138" height="420" alt=""><canvas></canvas></div></div>
       <div class="life-ages" aria-hidden="true"></div>
+    </section>
+
+    <section class="film" id="film" aria-label="The film">
+      <a class="film-still" href="/film/">
+        <picture><source media="(max-width: 620px) and (orientation: portrait)" srcset="/assets/film/still-tall.webp" width="900" height="1600"><img src="/assets/film/still.webp" width="1600" height="900" alt="A hand holds a match as it flares, with the words One match for every year of your life." loading="lazy"></picture>
+        <span class="film-play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg>Play the film</span>
+        <span class="film-time">66 seconds</span>
+      </a>
     </section>
 
     <section class="depth" aria-labelledby="depth-title">
@@ -188,6 +198,7 @@
     <nav aria-label="Ashes"><ul>
       <li><a href="/about/">About</a></li>
       <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/film/">The film</a></li>
       <li><a href="/writing/">Writing</a></li>
       <li><a href="/updates.html">What’s new</a></li>
       <li><a href="/roadmap/">Roadmap</a></li>

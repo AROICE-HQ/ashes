@@ -118,8 +118,7 @@ blockquote cite { display: block; margin-top: .6rem; font: 400 .9375rem/1.5 var(
 .articles h2 { margin: 0 0 .5rem; }
 .articles h2 a { color: var(--text); text-decoration: none; }
 .articles h2 a:hover { color: var(--ember); }
-.articles p { margin: 0 0 .5rem; }
-.articles time { color: var(--soft); font-size: .875rem; }
+.articles p { margin: 0; }
 
 details { border-top: 1px solid var(--rule); }
 details:last-of-type { border-bottom: 1px solid var(--rule); }
