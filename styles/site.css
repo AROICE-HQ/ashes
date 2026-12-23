@@ -147,7 +147,8 @@ details > :not(summary) { padding-right: 2rem; }
 .lost { font: 400 clamp(6rem, 24vw, 15rem)/.9 var(--mono); color: var(--ember); letter-spacing: -.06em; margin: 0 0 1.5rem; }
 
 .for-computers { color: var(--soft); font-size: .9375rem; margin: .9rem 0 0; }
-.handheld :is(.chrome-wait, .also) { display: none; }
+.actions + .stores { color: var(--soft); font-size: .9375rem; margin: 1rem 0 0; max-width: 46ch; }
+.handheld :is(.stores, .also) { display: none; }
 
 @media (max-width: 620px) {
   .site-head { padding-block: .6rem; }
@@ -166,6 +167,3 @@ details > :not(summary) { padding-right: 2rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Until the Chrome Web Store has version 3. See scripts/theme.js. */
-.chrome-wait:not(.also) { color: var(--soft); font-size: .9375rem; margin: 1rem 0 0; max-width: 46ch; }
-.has-v3 .chrome-wait { display: none; }
