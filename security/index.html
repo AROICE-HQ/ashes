@@ -56,7 +56,8 @@
     <h2>Check it yourself</h2>
     <p>Open a new tab, open your browser’s developer tools and choose Network. Reload. The only entries are files from the extension itself.</p>
     <h2>What it doesn’t protect against</h2>
-    <p>Your journal is not encrypted unless you put a passphrase on it, which you can from version 3.1. Without one, someone with your unlocked computer, or software running as you, could read it. The same goes for a backup file, so keep it somewhere you trust.</p>
+    <p>Without a journal lock, someone with your unlocked computer, or software running as you, could read everything Ashes keeps. The same goes for a backup file, so keep it somewhere you trust.</p>
+    <p>The lock, new in version 3.1, encrypts journal pages and letters with AES-256. The key is protected by your passphrase and, separately, by a recovery code, each through 600,000 rounds of PBKDF2. It closes after 15 quiet minutes or when you close the browser. It doesn’t cover intentions, chapters, people or goals, it can’t help while the journal is open, and a short passphrase can be guessed.</p>
     <h2>Report a problem</h2>
     <p>Write to <a href="mailto:admin@aroice.in">admin@aroice.in</a> with what you found and how to repeat it. Please give us a chance to fix it before you publish. There is also a <a href="/.well-known/security.txt">security.txt</a>.</p>
   </main>

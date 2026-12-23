@@ -7,13 +7,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>How Ashes estimates life expectancy: method and sources</title>
-  <meta name="description" content="How Ashes turns World Bank life expectancy for 217 countries, your age and your habits into an estimate, with the published study behind each figure.">
+  <meta name="description" content="How Ashes turns United Nations figures for 217 countries, your age and your habits into an estimate, with the published study behind each figure.">
   <link rel="canonical" href="https://ashes.aroice.in/estimate/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashes.aroice.in/estimate/">
   <meta property="og:site_name" content="Ashes">
   <meta property="og:title" content="How Ashes estimates life expectancy: method and sources">
-  <meta property="og:description" content="How Ashes turns World Bank life expectancy for 217 countries, your age and your habits into an estimate, with the published study behind each figure.">
+  <meta property="og:description" content="How Ashes turns United Nations figures for 217 countries, your age and your habits into an estimate, with the published study behind each figure.">
   <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-matches.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -43,20 +43,19 @@
   <main id="main" class="page">
     <header>
       <h1>How the estimate works</h1>
-      <p>Ashes estimates life expectancy from World Bank figures for 217 countries, your sex, the age you have already reached and your habits.</p>
+      <p>Ashes estimates life expectancy from United Nations figures for 217 countries and territories, your sex, the age you have already reached and your habits.</p>
       <p>Written by <a href="https://aryantechie.com">Aryan Techie</a>. Last checked against the studies on <time datetime="2026-12-22">22 December 2026</time>.</p>
     </header>
 <h2>The steps</h2>
     <ul>
-      <li>It begins with life expectancy at birth for your country and sex, from the World Bank’s 2024 figures for <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.MA.IN">men</a> and <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.FE.IN">women</a>.</li>
+      <li>It starts with how many more years people of your age and sex live on average in your country. Those figures come from the <a href="https://population.un.org/wpp/">United Nations’ World Population Prospects</a>, for 2024.</li>
       <li>It turns that into a curve. An adult’s yearly risk of dying roughly doubles every seven years.</li>
       <li>Each answer raises or lowers that risk. Good habits tend to come together, so the combined effect is reduced by a quarter.</li>
-      <li>It allows for the age you have already reached. At 78 you have outlived much of the average, so your estimate is later than the birth figure.</li>
       <li>The clock runs to the average of what is left. The range beside it holds the middle half of similar people.</li>
     </ul>
-    <h2>A fault in version 3.0</h2>
-    <p>We found this on 23 December 2026. Version 3.0 works out later ages from life expectancy at birth, and for adults in many countries that comes out too low. At 65 it is usually short by about two years, and by more where many people die young. Version 3.1 starts from <a href="/time-left/">published figures for your own age</a>, and offers you the new estimate before changing anything.</p>
-    <p>You can also type the number of years yourself, in Customise.</p>
+    <h2>Why it doesn’t start from birth</h2>
+    <p>The life expectancy you see in the news is for a newborn. It counts everyone who died young, so for an adult it is too low. When you choose a country we do show that figure, from the World Bank (<a href="https://data.worldbank.org/indicator/SP.DYN.LE00.MA.IN">men</a>, <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.FE.IN">women</a>), because it is the one people know. Your estimate uses the figure for your own age. <a href="/time-left/">See it for any age and place</a>.</p>
+    <p>Version 3.0 worked the later ages out from the birth figure, and that came out too low for adults in many countries. Version 3.1 corrects it. If you have a saved estimate, Ashes offers you the new one and changes nothing unless you say yes.</p>
     <h2>What each answer rests on</h2>
     <p>The numbers are how many times the usual risk of dying in a year. Above 1 is worse and below 1 is better. We use rounded figures and set them beside published ones.</p>
     <h3>Smoking</h3>
