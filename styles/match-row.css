@@ -1,0 +1,8 @@
+/* A row of matches inside a page of text. The matches come from landing.css. */
+.page .left { margin: 0; color: var(--soft); }
+.left strong { display: block; color: var(--ember); font: 500 clamp(2.75rem, 11vw, 5rem)/1.1 var(--mono); letter-spacing: -.04em; }
+.page .life { flex: none; min-height: 0; margin: 3.5rem 0 .75rem; overflow: visible; }
+.page .life canvas { inset: -90px -90px -40px; width: calc(100% + 180px); pointer-events: none; }
+.page .life + p { color: var(--soft); font-size: .9375rem; }
+/* The glow may run past the text, but never makes the page wider. */
+html, body { overflow-x: clip; }

@@ -3,6 +3,7 @@
 // how large the row is and pass it in as a grid:
 //   { years, rows, across, w, height, x, y, long, scale, base }
 // and, where the row doesn't reach the edges of the page, `pad`: room to draw at each side.
+// Matches from number `sure` on are drawn faint, for the ones that may not come.
 
 export const CELL = [220, 560]; // one match in the picture of all of them
 export const THICK = 51; // how wide the head is in that picture
@@ -142,7 +143,7 @@ export function drawChar(canvas, grid, image, color, i, part) {
  *  for matches nobody has lit. `char` is the canvas in front of the flame.
  *  Returns where the flame stands, if anywhere. */
 export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [], char }) {
-  const { years, w, height, long, x, pad = 0 } = grid;
+  const { years, w, height, long, x, pad = 0, sure = years } = grid;
   const lit = front >= 0;
   const at = lit ? Math.min(years - 1, Math.floor(front)) : -1;
   const part = Math.min(1, front - at);
@@ -156,6 +157,7 @@ export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [],
     ctx.save();
     ctx.translate(mx, my - lift[i] * 12);
     ctx.rotate((hash(i + 7) - 0.5) * 0.024);
+    if (i >= sure) ctx.globalAlpha = color.light ? 0.38 : 0.3;
     if (i > at) match(ctx, grid, image, i, 0);
     else if (i < at) {
       if (hash(i + 3) > 0.5) ctx.scale(-1, 1);

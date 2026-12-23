@@ -1,0 +1,10 @@
+/* The "visits left" page, on top of match-row.css: one sentence with four blanks. */
+.blanks { margin: 0 0 2.75rem; }
+.page .blanks p { margin: 0; font: 400 clamp(1.55rem, 3.6vw, 2.1rem)/2 var(--serif); text-wrap: wrap; }
+.blanks :is(input, select) { font: inherit; line-height: 1.3; color: var(--ember); background: none; border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; padding: .1rem .15rem; cursor: pointer; }
+.blanks input { width: 3.1ch; text-align: center; cursor: text; font-family: var(--mono); font-size: .86em; padding-bottom: .24rem; }
+.blanks select { appearance: none; field-sizing: content; max-width: 100%; padding-right: 1.5rem; text-overflow: ellipsis; background: url('/assets/chevron.svg') right .1rem center / .95rem no-repeat; }
+.blanks select option { font: 400 1rem/1.5 var(--mono); color: var(--text); background: var(--raised); }
+.blanks :is(input, select):hover { border-bottom-color: var(--ember); }
+.blanks [aria-invalid='true'] { color: var(--bad); border-bottom-color: var(--bad); }
+.page #visits-says { margin: 1.1rem 0 1.4rem; min-height: 5.1em; }

@@ -139,12 +139,26 @@ export function estimate(profile = {}, age = 0) {
   };
 }
 
+/** Rounded, because nobody can know this to the visit. */
+export const roughly = (n) => (n < 20 ? Math.round(n) : n < 200 ? Math.round(n / 5) * 5 : n < 2000 ? Math.round(n / 50) * 50 : Math.round(n / 500) * 500);
+
 /** Roughly how many more times two people may meet, if they keep meeting
- *  `often` times a year. It ends with whoever's estimate ends first. */
-export function visitsLeft({ age, lifespan, theirAge, often, country }) {
-  const left = (x, years) => (years > x ? years : estimate({ country }, x).lifespan) - x;
-  const mine = left(age, lifespan);
-  const theirs = left(theirAge, 0);
-  const years = Math.max(0, Math.min(mine, theirs));
-  return { years, visits: Math.max(1, Math.round(years * often)) };
+ *  `often` times a year. Either of them could be the first to die, so this
+ *  follows the chance that both are still alive. For two people of about the
+ *  same age that is several years less than either one has alone.
+ *  Half of pairs like them get between `early` and `late` years. */
+export function visitsLeft({ age, lifespan = 0, theirAge, often, country }) {
+  const curve = (x, total) => {
+    const left = (total > x ? total : estimate({ country }, x).lifespan) - x;
+    const mode = solve((m) => yearsLeft(x, m), left, 20, 140);
+    return (t) => survive(x, x + t, mode);
+  };
+  const mine = curve(age, lifespan);
+  const theirs = curve(theirAge, 0);
+  const both = (t) => mine(t) * theirs(t);
+  const step = 0.25;
+  let years = 0;
+  for (let t = step / 2; t < 125; t += step) years += both(t) * step;
+  const when = (share) => solve((t) => 1 - both(t), 1 - share, 0, 125);
+  return { years, early: when(0.75), late: when(0.25), visits: Math.max(1, Math.round(years * often)) };
 }

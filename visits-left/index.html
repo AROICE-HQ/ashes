@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Visits left calculator: how many more times will you see them? | Ashes</title>
+  <meta name="description" content="Type two ages and how often you meet, and see roughly how many visits you have left with a parent, a friend or anyone you love. United Nations figures.">
+  <link rel="canonical" href="https://ashes.aroice.in/visits-left/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashes.aroice.in/visits-left/">
+  <meta property="og:site_name" content="Ashes">
+  <meta property="og:title" content="Visits left calculator: how many more times will you see them?">
+  <meta property="og:description" content="Type two ages and how often you meet, and see roughly how many visits you have left with a parent, a friend or anyone you love. United Nations figures.">
+  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-matches.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A row of eighty matches, one for each year of a life. The first thirty or so have burnt to ash, one is alight, and the rest are whole.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/logo/icon-96x96.png">
+  <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/theme.js"></script>
+  <link rel="preload" as="image" href="/assets/brand/match-years.webp">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/landing.css">
+  <link rel="stylesheet" href="/styles/match-row.css">
+  <link rel="stylesheet" href="/styles/visits-left.css">
+  <script type="module" src="/scripts/site.js"></script>
+  <script type="module" src="/scripts/visits-left.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "WebPage", "@id": "https://ashes.aroice.in/visits-left/", "name": "Visits left calculator: how many more times will you see them?", "description": "Type two ages and how often you meet, and see roughly how many visits you have left with a parent, a friend or anyone you love. United Nations figures.", "inLanguage": "en", "dateModified": "2026-12-23", "publisher": { "@type": "Organization", "@id": "https://aroice.in/#org", "name": "AROICE", "url": "https://aroice.in/" } },
+        { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ashes", "item": "https://ashes.aroice.in/" },
+          { "@type": "ListItem", "position": 2, "name": "How many more times will you see them?", "item": "https://ashes.aroice.in/visits-left/" }] }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/assets/flame-mark.webp" alt="" width="30" height="30">Ashes</a>
+    <nav aria-label="Main">
+      <a href="/updates.html">What’s new</a>
+      <a href="/faq/">Questions</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <header>
+      <h1>How many more times will you see them?</h1>
+      <p>Think of your mum, your dad or a friend who lives far away. Fill in the blanks for the two of you.</p>
+    </header>
+    <form class="blanks" aria-label="The two of you">
+      <p>They are <input name="theirs" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="65" aria-label="Their age" aria-describedby="visits-says"> and live in <select name="place" aria-label="Where they live"><option value="">the world, on average</option></select>. I’m <input name="mine" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="35" aria-label="Your age" aria-describedby="visits-says">, and we meet <select name="often" aria-label="How often you meet"><option value="365">every day</option><option value="104">twice a week</option><option value="52">once a week</option><option value="24">twice a month</option><option value="12">once a month</option><option value="6">every two months</option><option value="4" selected>four times a year</option><option value="2">twice a year</option><option value="1">once a year</option></select>.</p>
+    </form>
+    <div role="status">
+      <p class="left">About <strong id="visits">70 more times</strong> <span id="visits-if">if you keep meeting this often</span></p>
+      <p id="visits-says">On average, two people of your ages both live about 17 more years. For about half of them, it comes to somewhere between 45 and 95 visits.</p>
+    </div>
+    <button class="button quiet" id="one-more" type="button">Add one more visit a year</button>
+    <div class="life"><canvas role="img" aria-label="A row of matches, one for each visit. The first is alight."></canvas><div class="flame" aria-hidden="true" hidden><img src="/assets/brand/flame.webp" width="138" height="420" alt=""><canvas></canvas></div></div>
+    <p id="visits-count">Each match is a visit, and the one alight is the next.</p>
+    <p>What you type stays on this page. It isn’t saved or sent.</p>
+
+    <h2>How the sum works</h2>
+    <p>We start with how many more years people of each age live on average. From that we work out how long both of you are likely to be alive, and multiply it by how often you meet.</p>
+    <p>Both matters. A person of 60 has about 21.5 more years on average. Two friends who are both 60 have about 16 years together, because either of them could be the first to die.</p>
+
+    <h2>Visits left, by their age</h2>
+    <div class="table" role="region" aria-label="Average visits left, by age and visits a year" tabindex="0">
+    <table id="visits-table">
+      <thead><tr><th scope="col">Their age</th><th scope="col">Once a year</th><th scope="col">Four times a year</th><th scope="col">Once a month</th><th scope="col">Once a week</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">50</th><td>30</td><td>115</td><td>350</td><td>1,500</td></tr>
+        <tr><th scope="row">60</th><td>20</td><td>85</td><td>250</td><td>1,100</td></tr>
+        <tr><th scope="row">70</th><td>14</td><td>55</td><td>170</td><td>750</td></tr>
+        <tr><th scope="row">80</th><td>8</td><td>35</td><td>100</td><td>450</td></tr>
+        <tr><th scope="row">90</th><td>4</td><td>17</td><td>50</td><td>250</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>These are for someone 30 years older than you, with the average for the whole world. They are rounded, because nobody can know this to the visit.</p>
+
+    <h2>What it can’t tell you</h2>
+    <ul>
+      <li>It is an average. It knows nothing about their health or yours.</li>
+      <li>It uses the figures for the place you choose for both of you, halfway between those for men and for women.</li>
+      <li>It uses the death rates of 2024 for every year ahead. If medicine improves, you may both have longer.</li>
+      <li>It assumes you keep meeting as often as you do now. That is the part you can change.</li>
+    </ul>
+
+    <h2>If this is hard to read</h2>
+    <p>A number like this can be a push to pick up the phone. It can also land badly, if somebody is ill or if seeing them isn’t possible or isn’t safe. You don’t owe anybody a visit because of a sum. <a href="https://findahelpline.com">Find a Helpline</a> lists people you can talk to in many countries.</p>
+
+    <h2>Keep time where you’ll see it</h2>
+    <p>Ashes is our free new tab. It shows the time you have as a clock, so you remember to spend it. There is no account, and your birthday stays in your browser.</p>
+    <p class="actions"><a class="button" data-install href="https://chromewebstore.google.com/detail/ldjabgmogbniabagofffdgkohdeemiim">Add to Chrome</a></p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>United Nations, <a href="https://population.un.org/wpp/">World Population Prospects 2024</a>, years left at each age in 2024 (CC BY 3.0 IGO).</li>
+      <li>The chance of both people being alive is our own sum, from a curve fitted to those figures. <a href="/estimate/">How the estimate works</a>, and <a href="/time-left/">the years left at any age</a>.</li>
+    </ul>
+  </main>
+
+  <footer class="site-foot">
+    <div class="said">
+      <p>Remember you will die. Then go and do something.</p>
+      <p>Made by <a href="https://aryantechie.com">Aryan Techie</a> at <a href="https://aroice.in">AROICE</a>, &copy; <span data-year>2026</span></p>
+    </div>
+    <nav aria-label="Ashes"><ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/writing/">Writing</a></li>
+      <li><a href="/updates.html">What’s new</a></li>
+      <li><a href="/roadmap/">Roadmap</a></li>
+      <li><a href="/faq/">Questions</a></li>
+      <li><a href="/time-left/">Years left at your age</a></li>
+      <li><a href="/visits-left/" aria-current="page">Visits left with someone</a></li>
+      <li><a href="/estimate/">How the estimate works</a></li>
+      <li><a href="/feedback/">Feedback</a></li>
+      <li><a href="/support/">Support Ashes</a></li>
+      <li><a href="/press/">Press kit</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/security/">Security</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul></nav>
+    <nav aria-label="Elsewhere"><ul>
+      <li><a href="https://github.com/Aryan-Techie">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a></li>
+      <li><a href="https://x.com/aryantechie">X</a></li>
+      <li><a href="https://youtube.com/@aroice">YouTube</a></li>
+      <li><a href="mailto:admin@aroice.in">Email</a></li>
+    </ul></nav>
+  </footer>
+</body>
+</html>

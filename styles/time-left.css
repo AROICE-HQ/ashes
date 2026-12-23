@@ -1,13 +1,5 @@
-/* The "time left at your age" page. The matches come from landing.css. */
+/* The "time left at your age" page, on top of match-row.css. */
 .asks { display: grid; grid-template-columns: 7rem 1fr 9.5rem; gap: 1.1rem; margin: 0 0 2.5rem; }
 .asks [aria-invalid='true'] { border-color: var(--bad); }
-.page .left { margin: 0; color: var(--soft); }
-.left strong { display: block; color: var(--ember); font: 500 clamp(2.75rem, 11vw, 5rem)/1.1 var(--mono); letter-spacing: -.04em; }
 .page #left-says { margin: 1.1rem 0 0; min-height: 5.1em; }
-.page .life { flex: none; min-height: 0; margin: 3.5rem 0 .75rem; }
-.page .life { overflow: visible; }
-.page .life canvas { inset: -90px -90px -40px; width: calc(100% + 180px); pointer-events: none; }
-/* The glow may run past the text, but never makes the page wider. */
-html, body { overflow-x: clip; }
-.page #left-count { color: var(--soft); font-size: .9375rem; }
 @media (max-width: 620px) { .asks { grid-template-columns: 6rem 1fr; } .asks label:nth-child(2) { order: 3; grid-column: 1 / -1; } }

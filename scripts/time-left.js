@@ -3,53 +3,20 @@
 // or sent.
 
 import { COUNTRIES } from './shared/countries.js';
-import { THICK, CELL, colours, drawMatches, fire, fit } from './shared/match-field.js';
 import { birthExpectancy, estimate, remainingYears } from './shared/model.js';
+import { matchRow } from './match-row.js';
 
 const YOUNGEST = 5;
-const PAD = 90; // the canvas is this much wider at each side, as in time-left.css
 const OLDEST = 100; // where the published figures begin and end
 const form = document.querySelector('.asks');
 const { age: ageBox, place, sex } = form.elements;
 const years = document.getElementById('left-years');
 const says = document.getElementById('left-says');
 const count = document.getElementById('left-count');
-const box = document.querySelector('.life');
-const canvas = box.querySelector('canvas');
-const flame = box.querySelector('.flame');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-const image = new Image();
+const matches = matchRow(document.querySelector('.life'));
 const number = (n) => n.toLocaleString('en-US');
 
 place.append(...COUNTRIES.map(([code, name]) => new Option(name, code)));
-
-let life = { age: 30, total: 78 };
-let grid;
-let ctx;
-let color;
-
-function measure() {
-  color = colours();
-  const w = box.clientWidth;
-  // Rows of at most sixty when there is room, and thirty on a phone.
-  const across = w < 520 ? 30 : 60;
-  const rows = Math.ceil(life.total / across);
-  const x = w / across;
-  const head = x * 0.76;
-  const long = Math.min(head * (CELL[1] / THICK) * 1.05, 130);
-  const y = long + 34;
-  box.style.height = `${Math.round(y * rows)}px`;
-  grid = { years: life.total, rows, across, w, height: y * rows, x, y, long, scale: head / THICK, base: 10, pad: PAD };
-  ctx = fit(canvas, grid);
-  flame.style.height = `${Math.round(Math.min(110, long * 0.5))}px`;
-}
-
-const embers = fire({ years: life.total, grid: () => grid, still: () => still.matches, paint: ({ front, sparks, lift }) => {
-  if (!image.naturalWidth) return;
-  const [fx, tip] = drawMatches(ctx, { grid, image, color, front, lift, sparks, char: flame.lastElementChild });
-  flame.style.transform = `translate(${fx}px, ${tip}px)`;
-  flame.hidden = false;
-} });
 
 function answer() {
   const typed = ageBox.value.trim();
@@ -68,19 +35,11 @@ function answer() {
     + (sum > 0 ? `Taking your age from life expectancy at birth would have said ${sum.toFixed(1)}.` : 'Taking your age from life expectancy at birth would have said none at all.');
 
   const whole = Math.max(1, Math.round(left));
-  life = { age, total: age + whole };
   count.textContent = `Each match is a year. ${age} have burnt, and the next one is alight.`;
-  canvas.setAttribute('aria-label', `${life.total} matches, one for each year. ${age} have burnt to ash, one is alight and ${whole - 1} are whole.`);
-  measure();
-  embers.resize(life.total);
-  embers.burn(age + 0.4, { from: Math.min(age, Math.max(0, age - 12)) });
+  matches.label(`${age + whole} matches, one for each year. ${age} have burnt to ash, one is alight and ${whole - 1} are whole.`);
+  matches.show(age + whole, age + 0.4, { from: Math.min(age, Math.max(0, age - 12)) });
 }
 
 form.addEventListener('input', answer);
 form.addEventListener('submit', (e) => e.preventDefault());
-document.addEventListener('ashes:theme', () => { measure(); embers.show(); });
-new ResizeObserver(() => { if (box.clientWidth !== grid.w) { measure(); embers.show(); } }).observe(box);
-
-measure();
-image.onload = answer;
-image.src = '/assets/brand/match-years.webp';
+answer();
