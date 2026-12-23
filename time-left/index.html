@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Life expectancy at your age: how many years are left? | Ashes</title>
+  <meta name="description" content="Type your age and country to see how many more years people like you live on average, in years and weeks. United Nations figures for 217 places.">
+  <link rel="canonical" href="https://ashes.aroice.in/time-left/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashes.aroice.in/time-left/">
+  <meta property="og:site_name" content="Ashes">
+  <meta property="og:title" content="Life expectancy at your age: how many years are left?">
+  <meta property="og:description" content="Type your age and country to see how many more years people like you live on average, in years and weeks. United Nations figures for 217 places.">
+  <meta property="og:image" content="https://ashes.aroice.in/assets/social-media/og-matches.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A row of eighty matches, one for each year of a life. The first thirty or so have burnt to ash, one is alight, and the rest are whole.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/logo/icon-96x96.png">
+  <link rel="apple-touch-icon" href="/assets/logo/icon-256x256.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/theme.js"></script>
+  <link rel="preload" as="image" href="/assets/brand/match-years.webp">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/landing.css">
+  <link rel="stylesheet" href="/styles/time-left.css">
+  <script type="module" src="/scripts/site.js"></script>
+  <script type="module" src="/scripts/time-left.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "WebPage", "@id": "https://ashes.aroice.in/time-left/", "name": "Life expectancy at your age: how many years are left?", "description": "Type your age and country to see how many more years people like you live on average, in years and weeks. United Nations figures for 217 places.", "inLanguage": "en", "dateModified": "2026-12-23", "publisher": { "@type": "Organization", "@id": "https://aroice.in/#org", "name": "AROICE", "url": "https://aroice.in/" } },
+        { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ashes", "item": "https://ashes.aroice.in/" },
+          { "@type": "ListItem", "position": 2, "name": "How many years are left at your age?", "item": "https://ashes.aroice.in/time-left/" }] }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="/"><img src="/assets/flame-mark.webp" alt="" width="30" height="30">Ashes</a>
+    <nav aria-label="Main">
+      <a href="/updates.html">What’s new</a>
+      <a href="/faq/">Questions</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <header>
+      <h1>How many years are left at your age?</h1>
+      <p>The life expectancy in the news is for a newborn. People who have already reached your age live longer than that on average, so taking your age away from it gives too few years.</p>
+    </header>
+    <form class="form asks" aria-label="Look up an age">
+      <label>Your age <input name="age" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="30" aria-describedby="left-says"></label>
+      <label>Where you live <select name="place"><option value="">The whole world</option></select></label>
+      <label>Figures for <select name="sex"><option value="">Everyone</option><option value="female">Women</option><option value="male">Men</option></select></label>
+    </form>
+    <div role="status">
+      <p class="left"><strong id="left-years">47.7 years</strong> left, on average</p>
+      <p id="left-says">That is about 2,490 weeks, to an age of 78.</p>
+    </div>
+    <div class="life"><canvas role="img" aria-label="A row of matches, one for each year. The years already lived have burnt to ash."></canvas><div class="flame" aria-hidden="true" hidden><img src="/assets/brand/flame.webp" width="138" height="420" alt=""></div></div>
+    <p id="left-count">Each match is a year.</p>
+    <p>What you type stays on this page. It isn’t saved or sent.</p>
+
+    <h2>Why the usual sum is wrong</h2>
+    <p>Life expectancy at birth in the United States is 79. Take 65 away and you get 14 years. But that 79 includes everyone who died before 65, and somebody who is 65 has outlived all of them. The published average for them is about 20 more years.</p>
+
+    <h2>Years left by age and place</h2>
+    <div class="table" role="region" aria-label="Average years left at four ages, by place" tabindex="0">
+    <table id="left-table">
+      <thead><tr><th scope="col">Place</th><th scope="col">At 25</th><th scope="col">At 45</th><th scope="col">At 65</th><th scope="col">At 85</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">World</th><td>52.3</td><td>34.0</td><td>17.6</td><td>6.0</td></tr>
+        <tr data-place="JP"><th scope="row">Japan</th><td>60.3</td><td>40.8</td><td>22.5</td><td>7.6</td></tr>
+        <tr data-place="GB"><th scope="row">United Kingdom</th><td>57.0</td><td>37.8</td><td>20.1</td><td>6.4</td></tr>
+        <tr data-place="DE"><th scope="row">Germany</th><td>57.0</td><td>37.6</td><td>19.9</td><td>6.2</td></tr>
+        <tr data-place="US"><th scope="row">United States</th><td>55.5</td><td>36.8</td><td>19.9</td><td>6.7</td></tr>
+        <tr data-place="BR"><th scope="row">Brazil</th><td>53.0</td><td>34.5</td><td>18.0</td><td>6.1</td></tr>
+        <tr data-place="IN"><th scope="row">India</th><td>50.1</td><td>31.6</td><td>15.8</td><td>5.8</td></tr>
+        <tr data-place="NG"><th scope="row">Nigeria</th><td>40.9</td><td>25.9</td><td>12.2</td><td>3.8</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Halfway between the figures for men and for women, for 2024. Women usually have a little longer than this and men a little less.</p>
+
+    <h2>What it can’t tell you</h2>
+    <ul>
+      <li>It is an average for a whole country. It knows nothing about your health, your work or your habits.</li>
+      <li>It uses the death rates of 2024 for every year ahead. If medicine improves, people will live longer than this.</li>
+      <li>The figures come at five and fifteen, then every ten years of age. We fill in the ages between them in a straight line.</li>
+      <li>The range is our own sum, from a curve fitted to the same figures. <a href="/estimate/">How the estimate works</a>.</li>
+    </ul>
+    <p>It isn’t medical advice. If a number like this weighs on you, <a href="https://findahelpline.com">Find a Helpline</a> lists people you can talk to in many countries.</p>
+
+    <h2>Keep it where you’ll see it</h2>
+    <p>Ashes is our free new tab. It turns a number like this into a clock, and lets your own answers move it. There is no account, and your birthday stays in your browser.</p>
+    <p class="actions"><a class="button" data-install href="https://chromewebstore.google.com/detail/ldjabgmogbniabagofffdgkohdeemiim">Add to Chrome</a></p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>United Nations, <a href="https://population.un.org/wpp/">World Population Prospects 2024</a>, years left at each age in 2024 (CC BY 3.0 IGO).</li>
+      <li>World Bank, life expectancy at birth for <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.MA.IN">men</a> and <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.FE.IN">women</a>, 2024 or the latest year (CC BY 4.0).</li>
+    </ul>
+  </main>
+
+  <footer class="site-foot">
+    <div class="said">
+      <p>Remember you will die. Then go and do something.</p>
+      <p>Made by <a href="https://aryantechie.com">Aryan Techie</a> at <a href="https://aroice.in">AROICE</a>, &copy; <span data-year>2026</span></p>
+    </div>
+    <nav aria-label="Ashes"><ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/why-ashes/">Why a new tab</a></li>
+      <li><a href="/writing/">Writing</a></li>
+      <li><a href="/updates.html">What’s new</a></li>
+      <li><a href="/roadmap/">Roadmap</a></li>
+      <li><a href="/faq/">Questions</a></li>
+      <li><a href="/time-left/" aria-current="page">Years left at your age</a></li>
+      <li><a href="/estimate/">How the estimate works</a></li>
+      <li><a href="/feedback/">Feedback</a></li>
+      <li><a href="/support/">Support Ashes</a></li>
+      <li><a href="/press/">Press kit</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/security/">Security</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul></nav>
+    <nav aria-label="Elsewhere"><ul>
+      <li><a href="https://github.com/Aryan-Techie">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a></li>
+      <li><a href="https://x.com/aryantechie">X</a></li>
+      <li><a href="https://youtube.com/@aroice">YouTube</a></li>
+      <li><a href="mailto:admin@aroice.in">Email</a></li>
+    </ul></nav>
+  </footer>
+</body>
+</html>

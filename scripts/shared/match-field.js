@@ -2,6 +2,7 @@
 // website's opening and by the "Your matches" background, which each decide
 // how large the row is and pass it in as a grid:
 //   { years, rows, across, w, height, x, y, long, scale, base }
+// and, where the row doesn't reach the edges of the page, `pad`: room to draw at each side.
 
 export const CELL = [220, 560]; // one match in the picture of all of them
 export const THICK = 51; // how wide the head is in that picture
@@ -22,12 +23,12 @@ export function colours() {
 }
 
 /** Sizes the canvas for the grid and the screen. */
-export function fit(canvas, { w, height }) {
+export function fit(canvas, { w, height, pad = 0 }) {
   const ratio = Math.min(2, devicePixelRatio || 1);
-  canvas.width = Math.round(w * ratio);
+  canvas.width = Math.round((w + pad * 2) * ratio);
   canvas.height = Math.round((height + ABOVE + BELOW) * ratio);
   const ctx = canvas.getContext('2d');
-  ctx.setTransform(ratio, 0, 0, ratio, 0, ABOVE * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, pad * ratio, ABOVE * ratio);
   return ctx;
 }
 
@@ -66,14 +67,14 @@ const burntTo = (part) => 0.05 + part * 0.86;
 /** `front` is how many years have burnt, with a fraction for this one, or -1
  *  for matches nobody has lit. Returns where the flame stands, if anywhere. */
 export function drawMatches(ctx, { grid, image, color, front, lift, sparks = [] }) {
-  const { years, w, height, long, x } = grid;
+  const { years, w, height, long, x, pad = 0 } = grid;
   const lit = front >= 0;
   const at = lit ? Math.min(years - 1, Math.floor(front)) : -1;
   const part = Math.min(1, front - at);
   const [fx, fy] = foot(grid, Math.max(0, at));
   const tip = fy - long * (1 - burntTo(part));
-  const all = () => ctx.fillRect(0, -ABOVE, w, height + ABOVE + BELOW);
-  ctx.clearRect(0, -ABOVE, w, height + ABOVE + BELOW);
+  const all = () => ctx.fillRect(-pad, -ABOVE, w + pad * 2, height + ABOVE + BELOW);
+  ctx.clearRect(-pad, -ABOVE, w + pad * 2, height + ABOVE + BELOW);
 
   for (let i = 0; i < years; i++) {
     const [mx, my] = foot(grid, i);
