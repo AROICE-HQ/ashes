@@ -78,6 +78,19 @@
 .honest h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin-bottom: 1.5rem; }
 .honest p { margin: 0 0 1.1rem; max-width: 52ch; }
 
+/* Ashes as objects. The photos are pale, so they get the same edge as the screenshots. */
+.things { padding: 0 var(--edge) clamp(5rem, 12vw, 9rem); }
+.things h2 { font-size: clamp(2.3rem, 5.2vw, 4.5rem); }
+.things > p { max-width: 58ch; margin: 1.4rem 0 0; }
+.things ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; }
+.things li a { display: block; color: inherit; text-decoration: none; }
+.things img { width: 100%; border-radius: 12px; }
+.things h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); margin: 1.25rem 0 .5rem; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.things li a:hover h3 { text-decoration-color: var(--ember); }
+.things li p { margin: 0; color: var(--soft); max-width: 40ch; }
+.things li .price { margin-top: .6rem; color: var(--text); }
+.things .more { margin-top: 2.5rem; }
+
 /* The close: one match burning, the rest still whole. */
 .close { background: #070302; color: #eee9e2; --ember: #ffb347; --on-ember: #1a0f00; overflow: hidden; }
 .close-words { position: relative; z-index: 1; padding: clamp(5rem, 11vw, 9rem) var(--edge) 0; }
@@ -104,6 +117,11 @@
   .shot { width: 100%; }
   .hero .button, .close .button { width: 100%; text-align: center; }
   .ash, .honest { padding-block: 4.5rem; }
+  .things { padding-bottom: 4.5rem; }
+  .things ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .things li a { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1.25rem; align-content: start; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+  .things img { grid-row: 1 / span 4; }
+  .things h3 { margin-top: 0; }
   .ash { margin-top: 4.5rem; }
   .honest { gap: 2rem; }
   .close-words { padding-top: 4.5rem; }
